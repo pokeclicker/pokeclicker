@@ -51,6 +51,8 @@
                                 }"/>
                             </div>
                             <!-- /ko -->
+                            <img class="pokedex-alpha-icon" src="assets/images/status/alpha.svg" alt="Alpha"
+                                data-bind="visible: App.game.party.getPokemon($data.id)?.alphaSize > 0"/>
                             <!-- ko with: RouteInfo.getInformations($data) -->
                             <div style="position: absolute;left: 2px;bottom: 5px;">
                                 <img width="24px" src="" data-bind="attr: { src: `assets/images/encountersInfo/route/${$data.image}` },

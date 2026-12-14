@@ -84,6 +84,18 @@
                   </td>
                 </tr>
                 <!-- /ko -->
+                <!-- ko with: App.game.party.getPokemon($data) -->
+                <!-- ko if: alphaSize > 0 -->
+                <tr>
+                  <td class="text-left">Alpha Size</td>
+                  <td class="text-left tight"><code data-bind="text: alphaSize + '%'">-</code></td>
+                </tr>
+                <tr>
+                  <td class="text-left" title="The bonus grows with Alpha size and caps at 50 EVs.">Alpha Bonus</td>
+                  <td class="text-left tight"><code data-bind="text: (alphaBonus() - 1).toLocaleString('en-US', { style: 'percent', maximumFractionDigits: 2 })">-</code></td>
+                </tr>
+                <!-- /ko -->
+                <!-- /ko -->
                 <tr>
                   <td class="text-left">Catch Rate</td>
                   <td class="text-left tight"><code
@@ -274,6 +286,18 @@
                   <td class="text-left align-middle">Shinies Hatched</td>
                   <td class="text-left align-middle tight position-relative">
                     <code data-bind="text: App.game.statistics.shinyPokemonHatched[$data]().toLocaleString('en-US')">-</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-left align-middle">Alphas Encountered</td>
+                  <td class="text-left align-middle tight">
+                    <code data-bind="text: App.game.statistics.alphaPokemonEncountered[$data]().toLocaleString('en-US')">-</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="text-left align-middle">Alphas Captured</td>
+                  <td class="text-left align-middle tight">
+                    <code data-bind="text: App.game.statistics.alphaPokemonCaptured[$data]().toLocaleString('en-US')">-</code>
                   </td>
                 </tr>
               </tbody>
