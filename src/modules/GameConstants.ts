@@ -147,7 +147,6 @@ export const ROAMING_INCREASED_CHANCE = 3;
 export const SHINY_CHANCE_BATTLE = 8192;
 export const ALPHA_CHANCE_BATTLE = 512;
 export const ALPHA_MAX_SIZE = 100;
-export const ALPHA_MAX_SIZE_BONUS = 0.24;
 export const ALPHA_MAX_ATTACK_BONUS = 0.25;
 export const ALPHA_FULL_BONUS_EVS = 50;
 export const ALPHA_EP_MODIFIER = 3;

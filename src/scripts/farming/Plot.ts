@@ -76,7 +76,7 @@ class Plot implements Saveable {
 
                 const boost = this.auraBoost();
                 const value = this.berryData.aura.getAuraValue(this.stage());
-                return value > 1 ? value * boost : value / boost;
+                return value > 1 || this.berryData.aura.auraType === AuraType.AlphaSize ? value * boost : value / boost;
             }).extend({ rateLimit: 50 }),
         };
 
@@ -275,7 +275,8 @@ class Plot implements Saveable {
 
             if (this.emittingAura.type() !== null) {
                 tooltip.push('<u>Aura Emitted:</u>');
-                tooltip.push(`${AuraType[this.emittingAura.type()]}: ×${this.emittingAura.value().toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+                const maximumFractionDigits = this.emittingAura.type() === AuraType.AlphaSize ? 3 : 2;
+                tooltip.push(`${AuraType[this.emittingAura.type()]}: ×${this.emittingAura.value().toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits })}`);
             }
             const auraStr = this.formattedAuras();
             if (auraStr) {

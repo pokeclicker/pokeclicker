@@ -1195,7 +1195,7 @@ export const BerryList: Berry[] = [
         5.8,
         BerryFirmness.Very_Soft,
         ['A truly mythical Berry native to harsh northern lands. It was first created by a Pokémon believed to have shaped the world.'],
-        new Aura(AuraType.AlphaSize, [1.005, 1.01, 1.015]),
+        new Aura(AuraType.AlphaSize, [0.971, 0.976, 0.981]),
     ),
     //#endregion
 

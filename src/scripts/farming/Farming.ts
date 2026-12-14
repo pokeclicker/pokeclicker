@@ -54,14 +54,7 @@ class Farming implements Feature {
         this.externalAuras[AuraType.Ev] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Ev));
         this.externalAuras[AuraType.Xp] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Xp));
         this.externalAuras[AuraType.Pickup] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Pickup));
-        this.externalAuras[AuraType.AlphaSize] = ko.pureComputed<number>(() => {
-            const hopo = BerryList[BerryType.Hopo].aura.getAuraValue(PlotStage.Berry);
-            const lum = BerryList[BerryType.Lum].aura.getAuraValue(PlotStage.Berry);
-            // Calibrate the cap to 21 ripe Hopo berries, each boosted by one of four ripe Lum berries.
-            const fullAura = (hopo * lum) ** 21;
-            const aura = this.multiplyPlotAuras(AuraType.AlphaSize);
-            return 1 + GameConstants.ALPHA_MAX_SIZE_BONUS * Math.min(1, (aura - 1) / (fullAura - 1));
-        });
+        this.externalAuras[AuraType.AlphaSize] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.AlphaSize));
 
         const multiplierSource = 'Farm Aura';
         this.multiplier.addBonus('shiny', () => this.externalAuras[AuraType.Shiny](), multiplierSource);
