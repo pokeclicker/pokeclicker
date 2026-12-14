@@ -15,6 +15,7 @@ import type { Observable as KnockoutObservable, Computed as KnockoutComputed } f
 
 export default class BattlePokemon implements EnemyPokemonInterface {
 
+    alphaSize = 0;
     health: KnockoutObservable<number>;
     maxHealth: KnockoutObservable<number>;
     healthPercentage: KnockoutObservable<number>;
@@ -82,6 +83,9 @@ export default class BattlePokemon implements EnemyPokemonInterface {
     public defeat(trainer = false): void {
         if (this.incrementDefeatedStatistic) {
             PokemonHelper.incrementPokemonStatistics(this.id, GameConstants.PokemonStatisticsType.Defeated, this.shiny, this.gender, this.shadow);
+            if (this.alphaSize) {
+                GameHelper.incrementObservable(App.game.statistics.totalAlphaPokemonDefeated);
+            }
         }
 
         if (this.reward.amount > 0) {

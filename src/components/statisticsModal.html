@@ -122,8 +122,14 @@
                                     </td>
                                 </tr>
                                 <tr>
+                                    <td>Alpha Pokémon</td>
+                                    <td class="text-center">
+                                        <code data-bind="text: $data.alphaPokemon.toLocaleString('en-US')"></code>
+                                    </td>
+                                </tr>
+                                <tr>
                                     <td colspan="2" class="text-center">
-                                        <code data-bind="html: `(1 + ${$data.caughtPokemon} + ${$data.shinyPokemon} + ${$data.resistantPokemon} + ${$data.purifiedPokemon})<sup>1.4</sup>`"></code>
+                                        <code data-bind="html: `(1 + ${$data.caughtPokemon} + ${$data.shinyPokemon} + ${$data.resistantPokemon} + ${$data.purifiedPokemon} + ${$data.alphaPokemon})<sup>1.4</sup>`"></code>
                                     </td>
                                 </tr>
                                 <tr>

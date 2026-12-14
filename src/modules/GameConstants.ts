@@ -145,6 +145,12 @@ export const ROAMING_INCREASED_CHANCE = 3;
 
 // Shinies
 export const SHINY_CHANCE_BATTLE = 8192;
+export const ALPHA_CHANCE_BATTLE = 512;
+export const ALPHA_MAX_SIZE = 100;
+export const ALPHA_MAX_SIZE_BONUS = 0.24;
+export const ALPHA_MAX_ATTACK_BONUS = 0.25;
+export const ALPHA_FULL_BONUS_EVS = 50;
+export const ALPHA_EP_MODIFIER = 3;
 export const SHINY_CHANCE_DUNGEON = 4096;
 export const SHINY_CHANCE_STONE = 2048;
 export const SHINY_CHANCE_SAFARI = 1024;
@@ -246,6 +252,7 @@ export enum AchievementType {
     'Pokerus',
     'Shadow Pokemon',
     'Mega Stone',
+    'Alpha Pokemon',
 }
 
 // Held item chance
@@ -407,6 +414,7 @@ export const GAIN_FARM_POINTS_BASE_REWARD = questBase * 0.612;
 export const HATCH_EGGS_BASE_REWARD = questBase * 25;
 export const SHINY_BASE_REWARD = questBase * 3000;
 export const SHADOW_BASE_REWARD = questBase * 500;
+export const ALPHA_BASE_REWARD = questBase * 1000;
 
 export const DEFEAT_POKEMONS_BASE_REWARD = questBase * 1;
 

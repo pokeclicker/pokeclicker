@@ -71,7 +71,11 @@ class PokemonFactory {
             );
         }
         const ep = GameConstants.BASE_EP_YIELD * (roaming ? GameConstants.ROAMER_EP_MODIFIER : 1);
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, 1, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep);
+        const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, 1, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep);
+        if (basePokemon.catchRate > 0) {
+            this.rollAlpha(pokemon, region, roaming ? GameConstants.ROAMER_EP_MODIFIER : 1);
+        }
+        return pokemon;
     }
 
     public static routeLevel(route: number, region: GameConstants.Region): number {
@@ -120,6 +124,45 @@ class PokemonFactory {
         return false;
     }
 
+    public static canEncounterAlphas(): boolean {
+        return App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Alpha Kricketune')]() > 0;
+    }
+
+    private static generateAlphaSize(region: GameConstants.Region, encounterBonus: number): number {
+        if (region !== GameConstants.Region.hisui || !this.canEncounterAlphas()
+            || !Rand.chance(encounterBonus / GameConstants.ALPHA_CHANCE_BATTLE)) {
+            return 0;
+        }
+
+        // Box–Muller normal draw centered between 50 and 51. Reroll outside the scale
+        // so the tails do not collect at the minimum and maximum sizes.
+        let size: number;
+        do {
+            const normal = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+            size = Math.round(50.5 + 20 * normal);
+        } while (size < 1 || size > GameConstants.ALPHA_MAX_SIZE);
+        const boostedSize = Math.round(size * App.game.multiplier.getBonus('alphaSize'));
+        return Math.min(GameConstants.ALPHA_MAX_SIZE, boostedSize);
+    }
+
+    private static rollAlpha(pokemon: BattlePokemon, region: GameConstants.Region, encounterBonus: number): void {
+        pokemon.alphaSize = this.generateAlphaSize(region, encounterBonus);
+        if (!pokemon.alphaSize) {
+            return;
+        }
+
+        GameHelper.incrementObservable(App.game.statistics.alphaPokemonEncountered[pokemon.id]);
+        const message = `You encountered an Alpha ${pokemon.displayName} (${pokemon.alphaSize}% size)!`;
+        Notifier.notify({
+            message,
+            pokemonImage: pokemon.getImage(),
+            type: NotificationConstants.NotificationOption.warning,
+            sound: NotificationConstants.NotificationSound.General.shiny_long,
+            setting: NotificationConstants.NotificationSetting.General.encountered_alpha,
+        });
+        App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text: message }));
+    }
+
     public static generatePartyPokemon(id: number, shiny = false, gender = GameConstants.BattlePokemonGender.NoGender, shadow = GameConstants.ShadowStatus.None): PartyPokemon {
         const dataPokemon = PokemonHelper.getPokemonById(id);
         return new PartyPokemon(dataPokemon.id, dataPokemon.name, dataPokemon.evolutions, dataPokemon.attack, dataPokemon.eggCycles, shiny, gender, shadow);
@@ -156,9 +199,14 @@ class PokemonFactory {
             });
         }
 
-        const ep = GameConstants.BASE_EP_YIELD * (mimic ? GameConstants.DUNGEON_BOSS_EP_MODIFIER : GameConstants.DUNGEON_EP_MODIFIER);
+        const encounterBonus = mimic ? GameConstants.DUNGEON_BOSS_EP_MODIFIER : GameConstants.DUNGEON_EP_MODIFIER;
+        const ep = GameConstants.BASE_EP_YIELD * encounterBonus;
         const et = mimic ? EncounterType.mimic : EncounterType.dungeon;
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_GEMS, gender, GameConstants.ShadowStatus.None, et, heldItem, ep);
+        const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_GEMS, gender, GameConstants.ShadowStatus.None, et, heldItem, ep);
+        if (basePokemon.catchRate > 0) {
+            this.rollAlpha(pokemon, player.region, encounterBonus);
+        }
+        return pokemon;
     }
 
     public static generateDungeonTrainerPokemon(pokemon: GymPokemon, chestsOpened: number, baseHealth: number, level: number, isBoss: boolean, trainerPokemon = 1): BattlePokemon {
@@ -188,7 +236,11 @@ class PokemonFactory {
             });
         }
         const ep = GameConstants.BASE_EP_YIELD * GameConstants.DUNGEON_BOSS_EP_MODIFIER;
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep);
+        const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep);
+        if (basePokemon.catchRate > 0) {
+            this.rollAlpha(pokemon, player.region, GameConstants.DUNGEON_BOSS_EP_MODIFIER);
+        }
+        return pokemon;
     }
 
     public static generateTemporaryBattlePokemon(battle: TemporaryBattle, index: number): BattlePokemon {

@@ -6703,13 +6703,27 @@ TemporaryBattleList['Warden Mai'] = new TemporaryBattle(
 TemporaryBattleList['Alpha Kricketune'] = new TemporaryBattle(
     'Alpha Kricketune',
     [new GymPokemon('Kricketune', 3296158943, 12)],
-    'You defeated Kricketune!',
+    'You defeated Alpha Kricketune! Keep an eye out for wild Alphas as you explore Hisui. The Pokédex records the largest one you catch of each Pokémon.',
     [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 16)],
     undefined,
     {
         isTrainerBattle: false,
         hideTrainer: true,
         imageName: '../pokemon/402',
+        firstTimeRewardFunction: () => {
+            App.game.pokeballFilters.unlockAlphaFilter();
+            $('#temporaryBattleWonModal').one('hidden.bs.modal', () => {
+                Information.show({
+                    steps: [{
+                        element: document.getElementById('pokeballSelector'),
+                        intro: 'Wild Alpha Pokémon can now appear in Hisui. The Pokédex remembers the largest Alpha you catch for each Pokémon, and its size and EVs boost its attack. The map can highlight locations where you can catch your first Alpha for a Pokémon.<br/><br/>The default Alpha filter is set to No Ball. Choose a Poké Ball to start catching Alphas. Use Larger to match your first Alpha or a new size record, or Any to match all Alphas.',
+                    }],
+                    highlightClass: 'bg-secondary',
+                    overlayOpacity: 1,
+                    positionPrecedence: ['right', 'bottom'],
+                });
+            });
+        },
     }
 );
 TemporaryBattleList['Warden Lian'] = new TemporaryBattle(

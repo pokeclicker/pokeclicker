@@ -3,6 +3,7 @@ type ClickAttackBreakdown = {
     shinyPokemon: number,
     resistantPokemon: number,
     purifiedPokemon: number,
+    alphaPokemon: number,
     xClickModifier: number,
     blackFluteModifier: number,
     rockyHelmetModifier: number,

@@ -347,7 +347,7 @@ class Party implements Feature, TmpPartyType {
     }
 
     public clickAttackBreakdown = ko.pureComputed((): ClickAttackBreakdown => {
-        let numShiny = 0, numResistant = 0, numPurified = 0;
+        let numShiny = 0, numResistant = 0, numPurified = 0, numAlpha = 0;
         this.activePartyPokemon.forEach((p) => {
             if (p.shiny) {
                 numShiny += 1;
@@ -358,6 +358,9 @@ class Party implements Feature, TmpPartyType {
             if (p.shadow >= GameConstants.ShadowStatus.Purified) {
                 numPurified += 1;
             }
+            if (p.alphaSize > 0) {
+                numAlpha += 1;
+            }
         });
 
         return {
@@ -365,6 +368,7 @@ class Party implements Feature, TmpPartyType {
             shinyPokemon: numShiny,
             resistantPokemon: numResistant,
             purifiedPokemon: numPurified,
+            alphaPokemon: numAlpha,
             xClickModifier: EffectEngineRunner.isActive(ItemList.xClick.name)() ? (ItemList.xClick as BattleItem).multiplyBy : 1,
             blackFluteModifier: FluteEffectRunner.getFluteMultiplier(GameConstants.FluteItemType.Black_Flute),
             rockyHelmetModifier: App.game.oakItems.calculateBonus(OakItemType.Rocky_Helmet),
