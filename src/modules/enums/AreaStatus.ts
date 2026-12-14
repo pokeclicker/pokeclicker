@@ -10,6 +10,7 @@ enum areaStatus {
     missingAchievement,
     missingResistant,
     completed,
+    uncaughtAlphaPokemon,
 }
 
 export default areaStatus;

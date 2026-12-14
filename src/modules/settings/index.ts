@@ -39,6 +39,7 @@ import areaStatus from '../enums/AreaStatus';
 import ObtainedKeyItemRequirement from '../requirements/ObtainedKeyItemRequirement';
 import KeyItemType from '../enums/KeyItemType';
 import MultiSelectSetting from './MultiSelectSetting';
+import TemporaryBattleRequirement from '../requirements/TemporaryBattleRequirement';
 
 export default Settings;
 
@@ -205,12 +206,16 @@ Settings.add(new CssVariableSetting('incomplete', 'Incomplete Area', [], '#ff910
 Settings.add(new CssVariableSetting('questAtLocation', 'Quest at Location', [], '#55ff00'));
 Settings.add(new CssVariableSetting('uncaughtPokemon', 'Uncaught Pokémon', [], '#3498db'));
 Settings.add(new CssVariableSetting('uncaughtShadowPokemon', 'Uncaught Shadow Pokémon', [], '#a11131', new QuestLineStartedRequirement('Shadows in the Desert')));
+Settings.add(new CssVariableSetting('uncaughtAlphaPokemon', 'Uncaught Alpha Pokémon', [], '#dd4957', new TemporaryBattleRequirement('Alpha Kricketune')));
 Settings.add(new CssVariableSetting('uncaughtShinyPokemonAndMissingAchievement', 'Uncaught Shiny Pokémon and Missing Achievement', [], '#c939fe'));
 Settings.add(new CssVariableSetting('uncaughtShinyPokemon', 'Uncaught Shiny Pokémon', [], '#ffee00'));
 Settings.add(new CssVariableSetting('missingAchievement', 'Missing Achievement', [], '#57e3ff'));
 Settings.add(new CssVariableSetting('missingResistant', 'Missing Resistant', [], '#ab1707', new ObtainedKeyItemRequirement(KeyItemType.Pokerus_virus)));
 Settings.add(new CssVariableSetting('completed', 'None of the Above', [], '#ffffff'));
-Settings.add(new OrderSetting('mapAreaStateOrder', 'Map Area State Order', GameHelper.enumNumbers(areaStatus)));
+const newMapStatuses = new Map([[areaStatus.uncaughtAlphaPokemon, areaStatus.completed]]);
+const mapAreaStateOrder = GameHelper.enumNumbers(areaStatus).filter(status => status !== areaStatus.uncaughtAlphaPokemon);
+mapAreaStateOrder.splice(mapAreaStateOrder.indexOf(areaStatus.completed), 0, areaStatus.uncaughtAlphaPokemon);
+Settings.add(new OrderSetting('mapAreaStateOrder', 'Map Area State Order', mapAreaStateOrder, undefined, true, newMapStatuses));
 
 // Other settings
 Settings.add(new BooleanSetting('disableAutoDownloadBackupSaveOnUpdate', 'Disable automatic backup save downloading when game updates', false));

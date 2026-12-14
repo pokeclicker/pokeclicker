@@ -166,6 +166,14 @@ class MapHelper {
             states.add(areaStatus.questAtLocation);
         }
         MapHelper.getPokemonAreaStatus(possiblePokemon).forEach(s => states.add(s));
+        if (MapHelper.canHighlightUncaughtAlphas(region)) {
+            const routeData = Routes.getRoute(region, route);
+            const roamingGroup = RoamingPokemonList.findGroup(region, routeData?.subRegion ?? 0);
+            const roamers = RoamingPokemonList.getSubRegionalGroupRoamers(region, roamingGroup).map(roamer => roamer.pokemon.name);
+            if (MapHelper.hasUncaughtAlphas([...possiblePokemon, ...roamers])) {
+                states.add(areaStatus.uncaughtAlphaPokemon);
+            }
+        }
         if (!RouteHelper.isAchievementsComplete(route, region)) {
             states.add(areaStatus.missingAchievement);
         }
@@ -204,6 +212,7 @@ class MapHelper {
             return areaStatus[areaStatus.locked];
         }
         // Is this location a dungeon
+        const town = TownList[townName];
         if (dungeonList[townName] && dungeonList[townName].isUnlocked()) {
             const shadowPokemon = dungeonList[townName].allAvailableShadowPokemon();
             const possiblePokemon = [...dungeonList[townName].allAvailablePokemon(), ...shadowPokemon];
@@ -216,6 +225,9 @@ class MapHelper {
             }
             MapHelper.getPokemonAreaStatus(possiblePokemon)
                 .forEach(s => states.add(s));
+            if (MapHelper.canHighlightUncaughtAlphas(town.region) && MapHelper.hasUncaughtAlphas(dungeonList[townName].allAvailablePokemon(true))) {
+                states.add(areaStatus.uncaughtAlphaPokemon);
+            }
             if (shadowPokemon.some(p => App.game.party.alreadyCaughtPokemonByName(p) && App.game.party.getPokemonByName(p).shadow == GameConstants.ShadowStatus.None)) {
                 states.add(areaStatus.uncaughtShadowPokemon);
             }
@@ -223,7 +235,6 @@ class MapHelper {
                 states.add(areaStatus.missingAchievement);
             }
         }
-        const town = TownList[townName];
         town.content.forEach(c => {
             const s = c.areaStatus();
             if (!s.includes(areaStatus.locked)) {
@@ -359,6 +370,17 @@ class MapHelper {
             );
         }
 
+    }
+
+    private static canHighlightUncaughtAlphas(region: GameConstants.Region): boolean {
+        return region === GameConstants.Region.hisui && Settings.getSetting('--uncaughtAlphaPokemon').isUnlocked();
+    }
+
+    private static hasUncaughtAlphas(pokemon: PokemonNameType[]): boolean {
+        return pokemon.some(name => {
+            const { id, catchRate } = pokemonMap[name];
+            return catchRate > 0 && !App.game.statistics.alphaPokemonSize[id]();
+        });
     }
 
     public static getPokemonAreaStatus(pokemon: PokemonNameType[]): areaStatus[] {
