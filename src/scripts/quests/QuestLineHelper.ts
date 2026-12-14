@@ -4288,8 +4288,7 @@ class QuestLineHelper {
         hisuiNobleQuestLine.addQuest(new MultipleQuestsQuest([
             defeatMirelandsPokemon,
             new MineItemsQuest(25, 0),
-            // Enable once wild Alpha encounters and defeat tracking are available.
-            // new CustomQuest(3, 0, 'Defeat 3 Alpha Pokémon.', App.game.statistics.totalAlphaPokemonDefeated),
+            new CustomQuest(5, 0, 'Defeat 5 Alpha Pokémon.', App.game.statistics.totalAlphaPokemonDefeated),
         ], 'Complete enough research tasks to reach the rank of Third Star.').withInitialValue(0));
 
         const clearIrida2 = new DefeatTemporaryBattleQuest('Irida 2', 'Defeat Clan Leader Irida at Beachside Camp.');

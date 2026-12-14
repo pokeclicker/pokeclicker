@@ -464,6 +464,28 @@ class AchievementHandler {
         AchievementHandler.addAchievement('Pokémon Center Regular', 'Have 50 Pokémon Resistant to Pokérus.', new PokerusStatusRequirement(50, GameConstants.Pokerus.Resistant), 0.5);
         AchievementHandler.addAchievement('Doctor in Training', 'Have 250 Pokémon Resistant to Pokérus.', new PokerusStatusRequirement(250, GameConstants.Pokerus.Resistant), 1);
         AchievementHandler.addAchievement('I Should Open My Own Pokémon Center', 'Have 500 Pokémon Resistant to Pokérus.', new PokerusStatusRequirement(500, GameConstants.Pokerus.Resistant), 1.5);
+        const alphaAchievements = [
+            { name: 'An Eye for Alphas', amount: 50, bonus: 3 },
+            { name: 'Alpha Survey Expert', amount: 100, bonus: 5 },
+            { name: 'Hisui’s Largest', amount: 150, bonus: 8 },
+        ];
+        alphaAchievements.forEach(({ name, amount, bonus }) => {
+            const requirement = new AlphaSizeRequirement(amount, 75);
+            AchievementHandler.addAchievement(name, requirement.hint(), requirement, bonus, GameConstants.Region.hisui);
+        });
+
+        const hisuiAlphaAchievements = [
+            { name: 'Alpha Field Notes', fraction: 0.1, bonus: 1 },
+            { name: 'Alpha Field Survey', fraction: 0.33, bonus: 2 },
+            { name: 'Alpha Field Guide', fraction: 0.67, bonus: 4 },
+            { name: 'Hisui Alpha Census', fraction: 1, bonus: 6 },
+        ];
+        const hisuiAlphaRoster = AlphaSizeRequirement.hisuiPokemon;
+        hisuiAlphaAchievements.forEach(({ name, fraction, bonus }) => {
+            const amount = Math.floor(hisuiAlphaRoster.size * fraction);
+            const requirement = new AlphaSizeRequirement(amount, 1, hisuiAlphaRoster);
+            AchievementHandler.addAchievement(name, requirement.hint(), requirement, bonus, GameConstants.Region.hisui);
+        });
 
         AchievementHandler.addAchievement('In the Shadow of Giants', 'Capture your first Shadow Pokémon', new ShadowPokemonRequirement(1), 1, GameConstants.ExtraAchievementCategories.orre);
         AchievementHandler.addAchievement('That\'s some Shady Pokémon! Do You Want to Sell Them?', 'Capture 10 unique Shadow Pokémon', new ShadowPokemonRequirement(10), 2, GameConstants.ExtraAchievementCategories.orre);

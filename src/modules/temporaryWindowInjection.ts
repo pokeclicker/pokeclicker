@@ -125,6 +125,7 @@ import ObtainedPokemonRequirement from './requirements/ObtainedPokemonRequiremen
 import PokeballRequirement from './requirements/PokeballRequirement';
 import PokemonLevelRequirement from './requirements/PokemonLevelRequirement';
 import PokerusStatusRequirement from './requirements/PokerusStatusRequirement';
+import AlphaSizeRequirement from './requirements/AlphaSizeRequirement';
 import VitaminObtainRequirement from './requirements/VitaminObtainRequirement';
 import QuestRequirement from './requirements/QuestRequirement';
 import QuestLevelRequirement from './requirements/QuestLevelRequirement';
@@ -377,6 +378,7 @@ Object.assign(<any>window, {
     PokeballRequirement,
     PokemonLevelRequirement,
     PokerusStatusRequirement,
+    AlphaSizeRequirement,
     VitaminObtainRequirement,
     QuestRequirement,
     QuestLevelRequirement,
