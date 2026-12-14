@@ -10452,6 +10452,15 @@ const HeightsCampGuard = new NPC('Camp Guard', [
     'Heading to Heartwood on Galaxy Hall business? You can clear Oreburrow Tunnel or move through Tidewater Dam or Obsidian Falls. I take the dam whenever I can. I like being able to see the sky.',
 ], { image: 'assets/images/npcs/Ace Trainer (male).png' });
 
+const HeightsCampResearcher = new NPC('Survey Corps Researcher', [
+    'That Kricketune was an Alpha. You’ll find others in the wild, and even two Alphas of the same kind can be quite different in size. The Pokédex keeps a record of the largest one you’ve caught. Catch a bigger one and its size sets the new record.',
+    'Remember that strange virus you picked up in Sinnoh? Pokérus, I think you called it. The training you do with it brings out an Alpha’s strength. The larger the Alpha, the more it stands to gain, and its size bonus reaches full strength once it becomes resistant to the virus.',
+    'There’s an old tale about a rare Berry that only the hero of Hisui can grow. They say that with the right company in the field, its scent draws out larger Alphas.',
+], {
+    image: 'assets/images/npcs/Pokémon Ranger (male).png',
+    requirement: new TemporaryBattleRequirement('Alpha Kricketune'),
+});
+
 const BogboundBerryPicker = new NPC('Berry Picker', [
     'I went looking for cherries in the trees around Gapejaw Bog and came back with a Cherubi.',
     'It grew into a Cherrim, but I didn\'t see it open its petals until the sun was so fierce I had to sit in the shade.',
@@ -10561,7 +10570,7 @@ TownList['Heights Camp'] = new Town(
     [TemporaryBattleList['Alpha Kricketune']],
     {
         requirements: [new RouteKillRequirement(10, GameConstants.Region.hisui, 5)],
-        npcs: [AdamanMai1, Mai3, Volo4, Volo5, HeightsCampGuard],
+        npcs: [AdamanMai1, Mai3, Volo4, Volo5, HeightsCampGuard, HeightsCampResearcher],
     }
 );
 TownList['Grandtree Arena'] = new Town(
