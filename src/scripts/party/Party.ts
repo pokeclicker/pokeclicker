@@ -143,6 +143,9 @@ class Party implements Feature, TmpPartyType {
             }
             GameHelper.incrementObservable(App.game.statistics.totalAlphaPokemonCaptured);
             GameHelper.incrementObservable(App.game.statistics.alphaPokemonCaptured[id]);
+            if (alphaSize === 1) {
+                AchievementHandler.unlockAchievement('Small but Mighty');
+            }
         }
     }
 

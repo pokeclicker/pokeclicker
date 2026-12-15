@@ -912,6 +912,14 @@ class AchievementHandler {
             'One ball left, one chance to make it shine'
         );
 
+        AchievementHandler.addSecretAchievement(
+            'Small but Mighty',
+            'Catch an Alpha Pokémon at exactly 1% size.',
+            new DummyRequirement(),
+            'Even the smallest Alpha can make a big impression.',
+            true
+        );
+
         // Special Furfrou forms resisted
         // TODO Uncomment when Furfrou (Heart) is obtainable
         /*const furfrouId = pokemonMap.Furfrou.id;
