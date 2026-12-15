@@ -4304,7 +4304,7 @@ class QuestLineHelper {
         const talkToIscan = new TalkToNPCQuest(Iscan, 'Iscan can be found in his Cabin.');
         hisuiNobleQuestLine.addQuest(talkToIscan);
 
-        const defeatDusclops = new DefeatTemporaryBattleQuest('Dusclops', 'Defeat a Dusclops to help Iscan make Basculegion Food.');
+        const defeatDusclops = new DefeatTemporaryBattleQuest('Dusclops', 'Defeat the super strong Dusclops in Deadwood Haunt to help Iscan make Basculegion Food.');
         hisuiNobleQuestLine.addQuest(defeatDusclops);
 
         const SacredSplashPlateReward = () => {
@@ -4369,7 +4369,7 @@ class QuestLineHelper {
             clearCoastlandsDungeons,
         ], 'Complete enough research tasks to reach the rank of Fourth Star.').withInitialValue(0));
 
-        const talkToIngo = new TalkToNPCQuest(Ingo, 'A weirdly dressed man is set to help you out.');
+        const talkToIngo = new TalkToNPCQuest(Ingo, 'A weirdly dressed man wants to talk to you in Jubilife Village.');
         hisuiNobleQuestLine.addQuest(talkToIngo);
 
         const clearMelli1 = new DefeatTemporaryBattleQuest('Melli 1', 'Defeat Melli in Ancient Quarry.');
@@ -4422,7 +4422,7 @@ class QuestLineHelper {
             new GainMoneyQuest(5000000, 0),
         ], 'Complete enough research tasks to reach the rank of Fifth Star.').withInitialValue(0)); //60
 
-        const clearAkari3 = new DefeatTemporaryBattleQuest('Akari 3', 'Akari wishes to show you how they improved in battle.');
+        const clearAkari3 = new DefeatTemporaryBattleQuest('Akari 3', 'Akari wishes to show you how they improved in battle. Challenge her at Jubilife City.');
         hisuiNobleQuestLine.addQuest(clearAkari3);
 
         const talktoAdamanIrida2 = new TalkToNPCQuest(AdamanIrida2, 'Adaman and Irida greet you at the Snowfields Camp.');
