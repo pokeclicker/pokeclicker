@@ -14230,7 +14230,7 @@ dungeonList['Ancient Lake Verity'] = new Dungeon('Ancient Lake Verity',
     57832692,
     [
         new DungeonBossPokemon('Hisuian Goodra', 289163460, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4), weight: 4 }),
-        new DungeonBossPokemon('Hisuian Goodra', 331988568, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less)}),
+        new DungeonBossPokemon('Hisuian Goodra', 331988568, 58, { alpha: true, hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less) }),
         new DungeonBossPokemon('Mesprit', 331988568, 70, { hide: true, requirement: new QuestLineStepCompletedRequirement('Volo\'s Dream', 2) }),
     ],
     3668000, 53);
@@ -14258,7 +14258,7 @@ dungeonList['Ancient Lake Valor'] = new Dungeon('Ancient Lake Valor',
     57832692,
     [
         new DungeonBossPokemon('Overqwil', 289163460, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4), weight: 4 }),
-        new DungeonBossPokemon('Overqwil', 331988568, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less) }),
+        new DungeonBossPokemon('Overqwil', 331988568, 58, { alpha: true, hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less) }),
 
         new DungeonBossPokemon('Azelf', 331988568, 70, { hide: true, requirement: new QuestLineStepCompletedRequirement('Volo\'s Dream', 2) }),
     ],
@@ -14285,7 +14285,7 @@ dungeonList['Ancient Lake Acuity'] = new Dungeon('Ancient Lake Acuity',
     57832692,
     [
         new DungeonBossPokemon('Hisuian Zoroark', 289163460, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4), weight: 4 }),
-        new DungeonBossPokemon('Hisuian Zoroark', 331988568, 58, { hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less) }),
+        new DungeonBossPokemon('Hisuian Zoroark', 331988568, 58, { alpha: true, hide: true, requirement: new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 4, GameConstants.AchievementOption.less) }),
 
         new DungeonBossPokemon('Uxie', 331988568, 70, { hide: true, requirement: new QuestLineStepCompletedRequirement('Volo\'s Dream', 2) }),
     ],

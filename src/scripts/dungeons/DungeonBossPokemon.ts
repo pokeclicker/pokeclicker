@@ -4,7 +4,7 @@ class DungeonBossPokemon {
         public name: PokemonNameType,
         public baseHealth: number,
         public level: number,
-        public options?: EnemyOptions
+        public options?: EnemyOptions & { alpha?: boolean }
     ) {}
 
 }

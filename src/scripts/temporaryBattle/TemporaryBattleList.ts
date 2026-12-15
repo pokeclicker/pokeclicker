@@ -6702,7 +6702,7 @@ TemporaryBattleList['Warden Mai'] = new TemporaryBattle(
 );
 TemporaryBattleList['Alpha Kricketune'] = new TemporaryBattle(
     'Alpha Kricketune',
-    [new GymPokemon('Kricketune', 3296158943, 12)],
+    [new GymPokemon('Kricketune', 3296158943, 12, [], undefined, undefined, true)],
     'You defeated Alpha Kricketune! Keep an eye out for wild Alphas as you explore Hisui. The Pokédex records the largest one you catch of each Pokémon.',
     [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 16)],
     undefined,
@@ -7031,11 +7031,12 @@ TemporaryBattleList['Palkia (Origin)'] = new TemporaryBattle(
 
 TemporaryBattleList['Alpha Vespiquen'] = new TemporaryBattle(
     'Alpha Vespiquen',
-    [new GymPokemon('Vespiquen', 7258443021, 65)],
+    [new GymPokemon('Vespiquen', 7258443021, 65, [], undefined, undefined, true)],
     'Vespiquen left behind the Sacred Stone Plate it was guarding!',
     [new QuestLineStepCompletedRequirement('Volo\'s Dream', 0)],
     undefined,
     {
+        isTrainerBattle: false,
         hideTrainer: true,
         imageName: '../pokemon/416',
         returnTown: 'Heights Camp',

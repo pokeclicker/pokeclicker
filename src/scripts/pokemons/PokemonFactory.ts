@@ -154,8 +154,8 @@ class PokemonFactory {
         return Math.min(GameConstants.ALPHA_MAX_SIZE, boostedSize);
     }
 
-    private static rollAlpha(pokemon: BattlePokemon, region: GameConstants.Region): void {
-        pokemon.alphaSize = this.generateAlphaSize(region, pokemon.encounterType);
+    private static rollAlpha(pokemon: BattlePokemon, region: GameConstants.Region, fixedAlpha = false): void {
+        pokemon.alphaSize = fixedAlpha ? GameConstants.ALPHA_MAX_SIZE : this.generateAlphaSize(region, pokemon.encounterType);
         if (!pokemon.alphaSize) {
             return;
         }
@@ -246,8 +246,8 @@ class PokemonFactory {
         }
         const ep = GameConstants.BASE_EP_YIELD * GameConstants.DUNGEON_BOSS_EP_MODIFIER;
         const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep);
-        if (basePokemon.catchRate > 0) {
-            this.rollAlpha(pokemon, player.region);
+        if (bossPokemon.options?.alpha || basePokemon.catchRate > 0) {
+            this.rollAlpha(pokemon, player.region, bossPokemon.options?.alpha);
         }
         return pokemon;
     }
@@ -259,7 +259,11 @@ class PokemonFactory {
             : App.game.gameState === GameConstants.GameState.dungeon
                 ? EncounterType.dungeon
                 : EncounterType.route;
-        return this.gymPokemonToBattlePokemon(pokemon, encounterType);
+        const enemyPokemon = this.gymPokemonToBattlePokemon(pokemon, encounterType);
+        if (pokemon.alpha) {
+            this.rollAlpha(enemyPokemon, player.region, true);
+        }
+        return enemyPokemon;
     }
 
     private static generateRoamingEncounter(routeNum: number, region: GameConstants.Region): false | PokemonNameType {
