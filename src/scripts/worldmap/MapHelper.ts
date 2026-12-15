@@ -225,7 +225,7 @@ class MapHelper {
             }
             MapHelper.getPokemonAreaStatus(possiblePokemon)
                 .forEach(s => states.add(s));
-            if (MapHelper.canHighlightUncaughtAlphas(town.region) && MapHelper.hasUncaughtAlphas(dungeonList[townName].allAvailablePokemon(true))) {
+            if (MapHelper.canHighlightUncaughtAlphas(town.region) && MapHelper.hasUncaughtAlphas(possiblePokemon)) {
                 states.add(areaStatus.uncaughtAlphaPokemon);
             }
             if (shadowPokemon.some(p => App.game.party.alreadyCaughtPokemonByName(p) && App.game.party.getPokemonByName(p).shadow == GameConstants.ShadowStatus.None)) {

@@ -10,8 +10,6 @@ import Routes from '../routes/Routes';
 import OakItemType from '../enums/OakItemType';
 import Rand from '../utilities/Rand';
 import Amount from '../wallet/Amount';
-import Notifier from '../notifications/Notifier';
-import NotificationConstants from '../notifications/NotificationConstants';
 import type BattlePokemon from './BattlePokemon';
 import type { Observable as KnockoutObservable, PureComputed } from 'knockout';
 
@@ -187,25 +185,10 @@ export default class Battle {
     public static catchPokemon(enemyPokemon: BattlePokemon, route: number, region: GameConstants.Region) {
         this.gainTokens(route, region);
         App.game.oakItems.use(OakItemType.Magic_Ball);
-        App.game.party.gainPokemonById(enemyPokemon.id, enemyPokemon.shiny, undefined, enemyPokemon.gender, enemyPokemon.shadow);
+        App.game.party.gainPokemonById(enemyPokemon.id, enemyPokemon.shiny, undefined, enemyPokemon.gender, enemyPokemon.shadow, enemyPokemon.alphaSize);
         const partyPokemon = App.game.party.getPokemon(enemyPokemon.id);
         const epBonus = App.game.pokeballs.getEPBonus(this.pokeball());
-        const alphaEpBonus = enemyPokemon.alphaSize ? GameConstants.ALPHA_EP_MODIFIER : 1;
-        partyPokemon.effortPoints += App.game.party.calculateEffortPoints(partyPokemon, enemyPokemon.shiny, enemyPokemon.shadow, enemyPokemon.ep * epBonus * alphaEpBonus);
-        if (enemyPokemon.alphaSize) {
-            const text = `You captured an Alpha ${enemyPokemon.displayName} (${enemyPokemon.alphaSize}% size)!`;
-            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text }));
-            const record = App.game.statistics.alphaPokemonSize[enemyPokemon.id];
-            if (enemyPokemon.alphaSize > record()) {
-                record(enemyPokemon.alphaSize);
-                Notifier.notify({
-                    message: `New Alpha record for ${enemyPokemon.displayName}: ${enemyPokemon.alphaSize}%!`,
-                    type: NotificationConstants.NotificationOption.success,
-                });
-            }
-            GameHelper.incrementObservable(App.game.statistics.totalAlphaPokemonCaptured);
-            GameHelper.incrementObservable(App.game.statistics.alphaPokemonCaptured[enemyPokemon.id]);
-        }
+        partyPokemon.effortPoints += App.game.party.calculateEffortPoints(partyPokemon, enemyPokemon.shiny, enemyPokemon.shadow, enemyPokemon.ep * epBonus);
     }
 
     public static gainTokens(route: number, region: GameConstants.Region, pokeball = this.pokeball()): Amount {

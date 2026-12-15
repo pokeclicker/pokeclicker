@@ -480,7 +480,7 @@ class AchievementHandler {
             { name: 'Alpha Field Guide', fraction: 0.67, bonus: 4 },
             { name: 'Hisui Alpha Census', fraction: 1, bonus: 6 },
         ];
-        const hisuiAlphaRoster = AlphaSizeRequirement.hisuiPokemon;
+        const hisuiAlphaRoster = PokemonLocations.getWildPokemonIdsByRegion(GameConstants.Region.hisui);
         hisuiAlphaAchievements.forEach(({ name, fraction, bonus }) => {
             const amount = Math.floor(hisuiAlphaRoster.size * fraction);
             const requirement = new AlphaSizeRequirement(amount, 1, hisuiAlphaRoster);

@@ -212,10 +212,7 @@ Settings.add(new CssVariableSetting('uncaughtShinyPokemon', 'Uncaught Shiny PokÃ
 Settings.add(new CssVariableSetting('missingAchievement', 'Missing Achievement', [], '#57e3ff'));
 Settings.add(new CssVariableSetting('missingResistant', 'Missing Resistant', [], '#ab1707', new ObtainedKeyItemRequirement(KeyItemType.Pokerus_virus)));
 Settings.add(new CssVariableSetting('completed', 'None of the Above', [], '#ffffff'));
-const newMapStatuses = new Map([[areaStatus.uncaughtAlphaPokemon, areaStatus.completed]]);
-const mapAreaStateOrder = GameHelper.enumNumbers(areaStatus).filter(status => status !== areaStatus.uncaughtAlphaPokemon);
-mapAreaStateOrder.splice(mapAreaStateOrder.indexOf(areaStatus.completed), 0, areaStatus.uncaughtAlphaPokemon);
-Settings.add(new OrderSetting('mapAreaStateOrder', 'Map Area State Order', mapAreaStateOrder, undefined, true, newMapStatuses));
+Settings.add(new OrderSetting('mapAreaStateOrder', 'Map Area State Order', GameHelper.enumNumbers(areaStatus)));
 
 // Other settings
 Settings.add(new BooleanSetting('disableAutoDownloadBackupSaveOnUpdate', 'Disable automatic backup save downloading when game updates', false));
@@ -596,8 +593,7 @@ Object.keys(LogBookTypes).forEach((logBookType) => {
 
 Settings.add(new BooleanSetting('catchFilters.initialEnabled', 'New Catch Filters initially enabled', false));
 Settings.add(new BooleanSetting('catchFilters.invertPriorityOrder', 'Catch Filters priority inverted (bottom-to-top)', false));
-Settings.add(new BooleanSetting('breedingEfficiencyAllModifiers', 'Include held item, EV, and Shadow/Purified modifiers in breeding efficiency', true));
-Settings.add(new BooleanSetting('breedingEfficiencyExcludeAlpha', 'Exclude Alpha Power from breeding efficiency', false));
+Settings.add(new BooleanSetting('breedingEfficiencyAllModifiers', 'Include attack modifiers (Held Item, EVs, Shadow/Purified, Alpha) in breeding efficiency', true));
 
 // Modal Collapsible Panels
 ModalCollapseList.forEach((collapse) => {

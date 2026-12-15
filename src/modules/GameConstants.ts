@@ -149,7 +149,6 @@ export const ALPHA_CHANCE_BATTLE = 512;
 export const ALPHA_MAX_SIZE = 100;
 export const ALPHA_MAX_ATTACK_BONUS = 0.25;
 export const ALPHA_FULL_BONUS_EVS = 50;
-export const ALPHA_EP_MODIFIER = 3;
 export const SHINY_CHANCE_DUNGEON = 4096;
 export const SHINY_CHANCE_STONE = 2048;
 export const SHINY_CHANCE_SAFARI = 1024;

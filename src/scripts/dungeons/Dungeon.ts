@@ -221,8 +221,8 @@ class Dungeon {
     /**
      * Gets all available Pokemon in the dungeon
      */
-    public allAvailablePokemon(wildOnly = false): PokemonNameType[] {
-        const encounterInfo = wildOnly ? [] : this.allAvailableShadowPokemon();
+    public allAvailablePokemon(): PokemonNameType[] {
+        const encounterInfo = this.allAvailableShadowPokemon();
 
         // Handling minions
         this.enemyList.forEach((enemy) => {
@@ -260,16 +260,7 @@ class Dungeon {
             } else { /* We don't include Trainers */ }
         });
 
-        if (wildOnly) {
-            Object.values(this.lootTable).flat().forEach(loot => {
-                const pokemon = pokemonMap[loot.loot];
-                if (pokemon.name !== 'MissingNo.' && this.lootFilter(loot, false)) {
-                    encounterInfo.push(pokemon.name);
-                }
-            });
-        } else {
-            this.getCaughtMimics().forEach((mimic) => encounterInfo.push(mimic));
-        }
+        this.getCaughtMimics().forEach((mimic) => encounterInfo.push(mimic));
 
         return encounterInfo;
     }

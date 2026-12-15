@@ -73,7 +73,7 @@ class PokemonFactory {
         const ep = GameConstants.BASE_EP_YIELD * (roaming ? GameConstants.ROAMER_EP_MODIFIER : 1);
         const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, 1, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep);
         if (basePokemon.catchRate > 0) {
-            this.rollAlpha(pokemon, region, roaming ? GameConstants.ROAMER_EP_MODIFIER : 1);
+            this.rollAlpha(pokemon, region);
         }
         return pokemon;
     }
@@ -128,25 +128,34 @@ class PokemonFactory {
         return App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Alpha Kricketune')]() > 0;
     }
 
-    private static generateAlphaSize(region: GameConstants.Region, encounterBonus: number): number {
-        if (region !== GameConstants.Region.hisui || !this.canEncounterAlphas()
-            || !Rand.chance(encounterBonus / GameConstants.ALPHA_CHANCE_BATTLE)) {
+    private static readonly alphaEncounterBonuses: Partial<Record<EncounterType, { spawnWeight: number; sizeBonus: number }>> = {
+        [EncounterType.route]: { spawnWeight: 1, sizeBonus: 0 },
+        [EncounterType.dungeon]: { spawnWeight: 3, sizeBonus: 5 },
+        [EncounterType.dungeonBoss]: { spawnWeight: 10, sizeBonus: 12 },
+        [EncounterType.mimic]: { spawnWeight: 10, sizeBonus: 12 },
+        [EncounterType.roamer]: { spawnWeight: 25, sizeBonus: 18 },
+    };
+
+    private static generateAlphaSize(region: GameConstants.Region, encounterType: EncounterType): number {
+        const bonus = this.alphaEncounterBonuses[encounterType];
+        if (region !== GameConstants.Region.hisui || !bonus || !this.canEncounterAlphas()
+            || !Rand.chance(bonus.spawnWeight / GameConstants.ALPHA_CHANCE_BATTLE)) {
             return 0;
         }
 
-        // Box–Muller normal draw centered between 50 and 51. Reroll outside the scale
+        // Box–Muller normal draw shifted by the encounter's size bonus. Reroll outside the scale
         // so the tails do not collect at the minimum and maximum sizes.
         let size: number;
         do {
             const normal = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
-            size = Math.round(50.5 + 20 * normal);
+            size = Math.round(50.5 + bonus.sizeBonus + 20 * normal);
         } while (size < 1 || size > GameConstants.ALPHA_MAX_SIZE);
         const boostedSize = Math.round(size * App.game.multiplier.getBonus('alphaSize'));
         return Math.min(GameConstants.ALPHA_MAX_SIZE, boostedSize);
     }
 
-    private static rollAlpha(pokemon: BattlePokemon, region: GameConstants.Region, encounterBonus: number): void {
-        pokemon.alphaSize = this.generateAlphaSize(region, encounterBonus);
+    private static rollAlpha(pokemon: BattlePokemon, region: GameConstants.Region): void {
+        pokemon.alphaSize = this.generateAlphaSize(region, pokemon.encounterType);
         if (!pokemon.alphaSize) {
             return;
         }
@@ -204,7 +213,7 @@ class PokemonFactory {
         const et = mimic ? EncounterType.mimic : EncounterType.dungeon;
         const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_GEMS, gender, GameConstants.ShadowStatus.None, et, heldItem, ep);
         if (basePokemon.catchRate > 0) {
-            this.rollAlpha(pokemon, player.region, encounterBonus);
+            this.rollAlpha(pokemon, player.region);
         }
         return pokemon;
     }
@@ -238,7 +247,7 @@ class PokemonFactory {
         const ep = GameConstants.BASE_EP_YIELD * GameConstants.DUNGEON_BOSS_EP_MODIFIER;
         const pokemon = new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep);
         if (basePokemon.catchRate > 0) {
-            this.rollAlpha(pokemon, player.region, GameConstants.DUNGEON_BOSS_EP_MODIFIER);
+            this.rollAlpha(pokemon, player.region);
         }
         return pokemon;
     }

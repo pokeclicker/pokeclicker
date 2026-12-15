@@ -287,6 +287,7 @@ export type TmpPokemonFactoryType = {
 export type TmpPartyPokemonType = {
     id: number;
     name: PokemonNameType;
+    readonly alphaSize: number;
     evolutions: EvoData[],
     baseAttack: number,
     eggCycles: number,
@@ -318,7 +319,7 @@ export type TmpPartyType = {
     caughtPokemon: ReadonlyArray<TmpPartyPokemonType>;
     activePartyPokemon: ReadonlyArray<TmpPartyPokemonType>;
     gainPokemonByName: (name: PokemonNameType, shiny?: boolean, suppressNewCatchNotification?: boolean, gender?: GameConstants.BattlePokemonGender, shadow?: GameConstants.ShadowStatus) => void;
-    gainPokemonById: (id: number, shiny?: boolean, suppressNewCatchNotification?: boolean, gender?: GameConstants.BattlePokemonGender, shadow?: GameConstants.ShadowStatus) => void;
+    gainPokemonById: (id: number, shiny?: boolean, suppressNewCatchNotification?: boolean, gender?: GameConstants.BattlePokemonGender, shadow?: GameConstants.ShadowStatus, alphaSize?: number) => void;
     gainExp: (exp: number, level?: number, trainer?: boolean) => void;
     calculatePokemonAttack: (
         type1: PokemonType,

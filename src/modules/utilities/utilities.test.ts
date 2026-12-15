@@ -4,6 +4,7 @@ vi.useFakeTimers().setSystemTime(new Date(1706832000000));
 vi.spyOn(global.Math, 'random').mockReturnValue(0.123456789);
 
 import SeededRand from './SeededRand';
+import { AchievementType } from '../GameConstants';
 import Rand from './Rand';
 
 describe('Test SeededRand & Rand', () => {
@@ -57,14 +58,8 @@ describe('Test SeededRand & Rand', () => {
     });
 
     it('Test enum', () => {
-        enum Sample {
-            Excluded = -1,
-            First = 0,
-            Second = 2,
-            Third = 4,
-        }
         SeededRand.seedWithDateHour(new Date());
-        expect(SeededRand.fromEnum(Sample)).toBe(Sample.Third);
+        expect(SeededRand.fromEnum(AchievementType)).toBe(15);
     });
 
     it('Test random string', () => {

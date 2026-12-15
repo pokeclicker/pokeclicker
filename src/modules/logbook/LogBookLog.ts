@@ -20,7 +20,6 @@ export default class LogBookLog {
         return App.translation.get(
             `type.${this.type.label}`,
             'logbook',
-            { defaultValue: this.type.label },
         );
     }
 }

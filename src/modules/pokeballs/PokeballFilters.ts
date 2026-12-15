@@ -17,15 +17,14 @@ export default class PokeballFilters implements Feature {
     saveKey = 'pokeballFilters';
     defaults = {};
 
-    private readonly alphaPreset: PokeballFilterParams = { name: 'Alpha', options: { alpha: AlphaFilter.Any }, ball: Pokeball.None };
 
     public presets: PokeballFilterParams[] = [
-        this.alphaPreset,
         { name: 'New Shiny', options: { shiny: true, caughtShiny: false }, ball: Pokeball.Pokeball },
         { name: 'New', options: { caught: false }, ball: Pokeball.Pokeball },
         { name: 'Caught Shiny', options: { shiny: true, caughtShiny: true }, ball: Pokeball.Pokeball },
         { name: 'Contagious', options: { pokerus: Pokerus.Contagious } },
         { name: 'New Shadow', options: { shadow: true, caughtShadow: false } },
+        { name: 'New Alpha', options: { alpha: AlphaFilter.Larger } },
         { name: 'Caught', options: { caught: true } },
     ];
 
@@ -69,7 +68,7 @@ export default class PokeballFilters implements Feature {
         delete data.type2;
 
         data.category = [data.category];
-        // Simulate each relationship between the encounter size and the saved record.
+
         data.alpha = [data.alpha === AlphaFilter.Not ? 0 : 1, data.alpha === AlphaFilter.Any ? 1 : 0];
 
         return data;
@@ -131,24 +130,6 @@ export default class PokeballFilters implements Feature {
     createFilter() {
         const enabled = Settings.getSetting('catchFilters.initialEnabled').value;
         this.list.unshift(new PokeballFilter('New Filter', {}, Pokeball.Pokeball, enabled));
-    }
-
-    unlockAlphaFilter(): void {
-        const { name, options, ball } = this.alphaPreset;
-        const existing = this.list().find(filter => filter.name === name
-            && Object.keys(filter.options).length === 1 && filter.options.alpha?.value === AlphaFilter.Any && !filter.inverted());
-        if (existing && existing.ball() !== Pokeball.Pokeball) {
-            return;
-        }
-        if (existing) {
-            this.list.remove(existing);
-        }
-        const filter = new PokeballFilter(name, options, ball);
-        if (Settings.getSetting('catchFilters.invertPriorityOrder').value) {
-            this.list.push(filter);
-        } else {
-            this.list.unshift(filter);
-        }
     }
 
     addFilterOption(filter: PokeballFilter, option: keyof PokeballFilterOptions) {

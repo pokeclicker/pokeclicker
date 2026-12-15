@@ -441,10 +441,7 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         const proteinBoost = this.vitaminsUsed[GameConstants.VitaminType.Protein]();
         let attackBonus = (this.baseAttack * attackBonusPercent) + proteinBoost;
         if (Settings.getSetting('breedingEfficiencyAllModifiers').observableValue()) {
-            attackBonus *= this.calculateEVAttackBonus() * this.heldItemAttackBonus() * this.shadowAttackBonus();
-        }
-        if (!Settings.getSetting('breedingEfficiencyExcludeAlpha').observableValue()) {
-            attackBonus *= this.alphaBonus();
+            attackBonus *= this.calculateEVAttackBonus() * this.heldItemAttackBonus() * this.shadowAttackBonus() * this.alphaBonus();
         }
         return attackBonus;
     });

@@ -6711,12 +6711,11 @@ TemporaryBattleList['Alpha Kricketune'] = new TemporaryBattle(
         hideTrainer: true,
         imageName: '../pokemon/402',
         firstTimeRewardFunction: () => {
-            App.game.pokeballFilters.unlockAlphaFilter();
             $('#temporaryBattleWonModal').one('hidden.bs.modal', () => {
                 Information.show({
                     steps: [{
                         element: document.getElementById('pokeballSelector'),
-                        intro: 'Wild Alpha Pokémon can now appear in Hisui. The Pokédex remembers the largest Alpha you catch for each Pokémon, and its size and EVs boost its attack. The map can highlight locations where you can catch your first Alpha for a Pokémon.<br/><br/>The default Alpha filter is set to No Ball. Choose a Poké Ball to start catching Alphas. Use Larger to match your first Alpha or a new size record, or Any to match all Alphas.',
+                        intro: 'Wild Alpha Pokémon can now appear in Hisui. The Pokédex remembers the largest Alpha you catch for each Pokémon, and its size and EVs boost its attack. The map can highlight locations where you can catch your first Alpha for a Pokémon.<br/><br/>You can now use Alpha in your Poké Ball filters. Choose Larger to match your first Alpha or a new size record, or Any to match all Alphas.',
                     }],
                     highlightClass: 'bg-secondary',
                     overlayOpacity: 1,
