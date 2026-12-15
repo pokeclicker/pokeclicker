@@ -15,7 +15,6 @@ import type { Observable as KnockoutObservable, Computed as KnockoutComputed } f
 
 export default class BattlePokemon implements EnemyPokemonInterface {
 
-    alphaSize = 0;
     health: KnockoutObservable<number>;
     maxHealth: KnockoutObservable<number>;
     healthPercentage: KnockoutObservable<number>;
@@ -59,6 +58,7 @@ export default class BattlePokemon implements EnemyPokemonInterface {
         displayName?: string,
         private image?: string,
         private incrementDefeatedStatistic = true,
+        public alphaSize = 0,
     ) {
         this.health = ko.observable(maxHealth);
         this.maxHealth = ko.observable(maxHealth);
