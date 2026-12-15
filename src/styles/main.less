@@ -594,6 +594,10 @@ td.tight {
   background-color: var(--uncaughtShadowPokemon);
 }
 
+.bg-uncaughtAlphaPokemon {
+  background-color: var(--uncaughtAlphaPokemon);
+}
+
 .bg-uncaughtShinyPokemon {
   background-color: var(--uncaughtShinyPokemon);
 }
@@ -794,6 +798,21 @@ button.btn-circle {
 .shadow-icon {
     filter: drop-shadow(0 0 2px #000);
     width: 20px;
+}
+
+#logBookModal {
+    @alpha-log-color: #dd4957;
+
+    .btn-alpha,
+    .btn-outline-alpha {
+        border-color: @alpha-log-color;
+    }
+
+    .btn-alpha,
+    .table-alpha {
+        background-color: @alpha-log-color;
+        color: #000;
+    }
 }
 
 .darker-25 {

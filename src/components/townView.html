@@ -159,6 +159,8 @@
             <img class="shadow-icon" src="assets/images/status/purified.svg" data-bind="visible: $data.purified"/>
             <!-- /ko -->
             <sup class="shiny" data-bind="visible: $data.shiny">✨</sup>
+            <img class="dungeon-alpha-icon" src="assets/images/status/alpha.svg" alt="Alpha"
+                data-bind="visible: $data.pokemonName && App.game.party.getPokemon($data.id)?.alphaSize > 0"/>
             <img class="lock" src="assets/images/breeding/lock.svg" data-bind="
                 hidden: !$data.lock,
                 tooltip: {
@@ -192,6 +194,8 @@
             <img class="dungeon-pokemon-preview" src="" data-bind="attr:{ src: $data.image },
                 css: { 'dungeon-pokemon-locked': $data.uncaught, 'shadow-trainer': $data.shadowTrainer }" onerror="this.src='assets/images/npcs/specialNPCs/Mysterious Trainer.png';"/>
             <sup class="shiny" data-bind="visible: $data.shiny">✨</sup>
+            <img class="dungeon-alpha-icon" src="assets/images/status/alpha.svg" alt="Alpha"
+                data-bind="visible: $data.pokemonName && App.game.party.getPokemon($data.id)?.alphaSize > 0"/>
             <!-- ko if: $data.shadow -->
             <img class="dungeon-pokemon-preview dungeon-pokemon-locked uncaught-shadow" src="" data-bind="attr:{ src: $data.shadowBackground },
                 css: { 'uncaught-pokemon': !$data.caught }, visible: !$data.shadowCaught," onerror="this.src='assets/images/npcs/specialNPCs/Mysterious Trainer.png';"/>

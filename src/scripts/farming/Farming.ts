@@ -54,9 +54,11 @@ class Farming implements Feature {
         this.externalAuras[AuraType.Ev] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Ev));
         this.externalAuras[AuraType.Xp] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Xp));
         this.externalAuras[AuraType.Pickup] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.Pickup));
+        this.externalAuras[AuraType.AlphaSize] = ko.pureComputed<number>(() => this.multiplyPlotAuras(AuraType.AlphaSize));
 
         const multiplierSource = 'Farm Aura';
         this.multiplier.addBonus('shiny', () => this.externalAuras[AuraType.Shiny](), multiplierSource);
+        this.multiplier.addBonus('alphaSize', () => this.externalAuras[AuraType.AlphaSize](), multiplierSource);
         this.multiplier.addBonus('eggStep', () => this.externalAuras[AuraType.Egg](), multiplierSource);
         this.multiplier.addBonus('roaming', () => this.externalAuras[AuraType.Roaming](), multiplierSource);
         this.multiplier.addBonus('ev', () => this.externalAuras[AuraType.Ev](), multiplierSource);

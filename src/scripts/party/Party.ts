@@ -59,7 +59,8 @@ class Party implements Feature, TmpPartyType {
         shiny = false,
         suppressNewCatchNotification = false,
         gender: GameConstants.BattlePokemonGender = PokemonFactory.generateGenderById(id),
-        shadow: GameConstants.ShadowStatus = GameConstants.ShadowStatus.None
+        shadow: GameConstants.ShadowStatus = GameConstants.ShadowStatus.None,
+        alphaSize = 0
     ) {
         const isShadow = shadow === GameConstants.ShadowStatus.Shadow;
         PokemonHelper.incrementPokemonStatistics(id, GameConstants.PokemonStatisticsType.Captured, shiny, gender, shadow);
@@ -128,6 +129,23 @@ class Party implements Feature, TmpPartyType {
         }
         if (newShadow) {
             App.game.logbook.newLog(LogBookTypes.CAUGHT, createLogContent.capturedShadow({ pokemon: name }));
+        }
+        if (alphaSize > 0) {
+            const text = `You captured an Alpha ${displayName} (${alphaSize}% size)!`;
+            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text }));
+            const record = App.game.statistics.alphaPokemonSize[id];
+            if (alphaSize > record()) {
+                record(alphaSize);
+                Notifier.notify({
+                    message: `New Alpha record for ${displayName}: ${alphaSize}%!`,
+                    type: NotificationConstants.NotificationOption.success,
+                });
+            }
+            GameHelper.incrementObservable(App.game.statistics.totalAlphaPokemonCaptured);
+            GameHelper.incrementObservable(App.game.statistics.alphaPokemonCaptured[id]);
+            if (alphaSize === 1) {
+                AchievementHandler.unlockAchievement('Small but Mighty');
+            }
         }
     }
 
@@ -347,7 +365,7 @@ class Party implements Feature, TmpPartyType {
     }
 
     public clickAttackBreakdown = ko.pureComputed((): ClickAttackBreakdown => {
-        let numShiny = 0, numResistant = 0, numPurified = 0;
+        let numShiny = 0, numResistant = 0, numPurified = 0, numAlpha = 0;
         this.activePartyPokemon.forEach((p) => {
             if (p.shiny) {
                 numShiny += 1;
@@ -358,6 +376,9 @@ class Party implements Feature, TmpPartyType {
             if (p.shadow >= GameConstants.ShadowStatus.Purified) {
                 numPurified += 1;
             }
+            if (p.alphaSize > 0) {
+                numAlpha += 1;
+            }
         });
 
         return {
@@ -365,6 +386,7 @@ class Party implements Feature, TmpPartyType {
             shinyPokemon: numShiny,
             resistantPokemon: numResistant,
             purifiedPokemon: numPurified,
+            alphaPokemon: numAlpha,
             xClickModifier: EffectEngineRunner.isActive(ItemList.xClick.name)() ? (ItemList.xClick as BattleItem).multiplyBy : 1,
             blackFluteModifier: FluteEffectRunner.getFluteMultiplier(GameConstants.FluteItemType.Black_Flute),
             rockyHelmetModifier: App.game.oakItems.calculateBonus(OakItemType.Rocky_Helmet),

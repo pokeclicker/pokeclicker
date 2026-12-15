@@ -3,11 +3,13 @@ import { ObservableArray } from 'knockout';
 import { Feature } from '../DataStore/common/Feature';
 import { Pokeball, Pokerus } from '../GameConstants';
 import PokeballFilter, { PokeballFilterParams } from './PokeballFilter';
-import { PokeballFilterMatchData, PokeballFilterOptions, pokeballFilterOptions } from './PokeballFilterOptions';
+import { AlphaFilter, PokeballFilterMatchData, PokeballFilterOptions, pokeballFilterOptions } from './PokeballFilterOptions';
 import Notifier from '../notifications/Notifier';
 import NotificationOption from '../notifications/NotificationOption';
 import { findRight } from '../utilities/arrayUtils';
 import Settings from '../settings';
+import Setting from '../settings/Setting';
+import SettingOption from '../settings/SettingOption';
 import PokemonType from '../enums/PokemonType';
 
 export default class PokeballFilters implements Feature {
@@ -15,12 +17,14 @@ export default class PokeballFilters implements Feature {
     saveKey = 'pokeballFilters';
     defaults = {};
 
+
     public presets: PokeballFilterParams[] = [
         { name: 'New Shiny', options: { shiny: true, caughtShiny: false }, ball: Pokeball.Pokeball },
         { name: 'New', options: { caught: false }, ball: Pokeball.Pokeball },
         { name: 'Caught Shiny', options: { shiny: true, caughtShiny: true }, ball: Pokeball.Pokeball },
         { name: 'Contagious', options: { pokerus: Pokerus.Contagious } },
         { name: 'New Shadow', options: { shadow: true, caughtShadow: false } },
+        { name: 'New Alpha', options: { alpha: AlphaFilter.Larger } },
         { name: 'Caught', options: { caught: true } },
     ];
 
@@ -32,6 +36,16 @@ export default class PokeballFilters implements Feature {
     public testSettings = (() => {
         const settings = Object.fromEntries(
             Object.entries(pokeballFilterOptions).map(([k, pfo]) => [k, pfo.createSetting()]),
+        );
+        settings.alpha = new Setting(
+            'pokeballFilterAlphaTest',
+            'Alpha',
+            [
+                new SettingOption('Not Alpha', AlphaFilter.Not),
+                new SettingOption('First Alpha or larger than record', AlphaFilter.Larger),
+                new SettingOption('Alpha at or below record', AlphaFilter.Any),
+            ],
+            AlphaFilter.Not,
         );
 
         // Create two Pokemon Type settings
@@ -54,6 +68,8 @@ export default class PokeballFilters implements Feature {
         delete data.type2;
 
         data.category = [data.category];
+
+        data.alpha = [data.alpha === AlphaFilter.Not ? 0 : 1, data.alpha === AlphaFilter.Any ? 1 : 0];
 
         return data;
     });

@@ -39,6 +39,7 @@ class PokemonFactory {
         const heldItem: BagItem = this.generateHeldItem(basePokemon.heldItem, GameConstants.ROUTE_HELD_ITEM_MODIFIER, shiny);
         const gender = this.generateGender(basePokemon.gender.femaleRatio, basePokemon.gender.type);
         const encounterType = roaming ? EncounterType.roamer : EncounterType.route;
+        const alphaSize = this.generateAlphaSize(region, encounterType);
 
         if (shiny) {
             Notifier.notify({
@@ -70,8 +71,20 @@ class PokemonFactory {
                 })
             );
         }
+        if (alphaSize > 0) {
+            GameHelper.incrementObservable(App.game.statistics.alphaPokemonEncountered[id]);
+            const message = `You encountered an Alpha ${PokemonHelper.displayName(name)} (${alphaSize}% size)!`;
+            Notifier.notify({
+                message,
+                pokemonImage: PokemonHelper.getImage(id, shiny, gender, GameConstants.ShadowStatus.None),
+                type: NotificationConstants.NotificationOption.warning,
+                sound: NotificationConstants.NotificationSound.General.shiny_long,
+                setting: NotificationConstants.NotificationSetting.General.encountered_alpha,
+            });
+            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text: message }));
+        }
         const ep = GameConstants.BASE_EP_YIELD * (roaming ? GameConstants.ROAMER_EP_MODIFIER : 1);
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, 1, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep);
+        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, 1, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep, undefined, undefined, undefined, alphaSize);
     }
 
     public static routeLevel(route: number, region: GameConstants.Region): number {
@@ -120,6 +133,28 @@ class PokemonFactory {
         return false;
     }
 
+    public static canEncounterAlphas(): boolean {
+        return App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Alpha Kricketune')]() > 0;
+    }
+
+    private static generateAlphaSize(region: GameConstants.Region, encounterType: EncounterType): number {
+        const bonus = GameConstants.ALPHA_ENCOUNTER_BONUSES[encounterType];
+        if (region !== GameConstants.Region.hisui || !bonus || !this.canEncounterAlphas()
+            || !Rand.chance(bonus.spawnWeight / GameConstants.ALPHA_CHANCE_BATTLE)) {
+            return 0;
+        }
+
+        // Box–Muller normal draw shifted by the encounter's size bonus. Reroll outside the scale
+        // so the tails do not collect at the minimum and maximum sizes.
+        let size: number;
+        do {
+            const normal = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+            size = Math.round(50.5 + bonus.sizeBonus + 20 * normal);
+        } while (size < 1 || size > GameConstants.ALPHA_MAX_SIZE);
+        const boostedSize = Math.round(size * App.game.multiplier.getBonus('alphaSize'));
+        return Math.min(GameConstants.ALPHA_MAX_SIZE, boostedSize);
+    }
+
     public static generatePartyPokemon(id: number, shiny = false, gender = GameConstants.BattlePokemonGender.NoGender, shadow = GameConstants.ShadowStatus.None): PartyPokemon {
         const dataPokemon = PokemonHelper.getPokemonById(id);
         return new PartyPokemon(dataPokemon.id, dataPokemon.name, dataPokemon.evolutions, dataPokemon.attack, dataPokemon.eggCycles, shiny, gender, shadow);
@@ -146,6 +181,8 @@ class PokemonFactory {
         const shiny: boolean = this.generateShiny(GameConstants.SHINY_CHANCE_DUNGEON);
         const heldItem = this.generateHeldItem(basePokemon.heldItem, GameConstants.DUNGEON_HELD_ITEM_MODIFIER, shiny);
         const gender = this.generateGender(basePokemon.gender.femaleRatio, basePokemon.gender.type);
+        const encounterType = mimic ? EncounterType.mimic : EncounterType.dungeon;
+        const alphaSize = this.generateAlphaSize(player.region, encounterType);
         if (shiny) {
             Notifier.notify({
                 message: `✨ You encountered a shiny ${PokemonHelper.displayName(name)}! ✨`,
@@ -156,9 +193,20 @@ class PokemonFactory {
             });
         }
 
+        if (alphaSize > 0) {
+            GameHelper.incrementObservable(App.game.statistics.alphaPokemonEncountered[id]);
+            const message = `You encountered an Alpha ${PokemonHelper.displayName(name)} (${alphaSize}% size)!`;
+            Notifier.notify({
+                message,
+                pokemonImage: PokemonHelper.getImage(id, shiny, gender, GameConstants.ShadowStatus.None),
+                type: NotificationConstants.NotificationOption.warning,
+                sound: NotificationConstants.NotificationSound.General.shiny_long,
+                setting: NotificationConstants.NotificationSetting.General.encountered_alpha,
+            });
+            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text: message }));
+        }
         const ep = GameConstants.BASE_EP_YIELD * (mimic ? GameConstants.DUNGEON_BOSS_EP_MODIFIER : GameConstants.DUNGEON_EP_MODIFIER);
-        const et = mimic ? EncounterType.mimic : EncounterType.dungeon;
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_GEMS, gender, GameConstants.ShadowStatus.None, et, heldItem, ep);
+        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_GEMS, gender, GameConstants.ShadowStatus.None, encounterType, heldItem, ep, undefined, undefined, undefined, alphaSize);
     }
 
     public static generateDungeonTrainerPokemon(pokemon: GymPokemon, chestsOpened: number, baseHealth: number, level: number, isBoss: boolean, trainerPokemon = 1): BattlePokemon {
@@ -178,6 +226,7 @@ class PokemonFactory {
         const shiny: boolean = this.generateShiny(GameConstants.SHINY_CHANCE_DUNGEON);
         const heldItem = this.generateHeldItem(basePokemon.heldItem, GameConstants.DUNGEON_BOSS_HELD_ITEM_MODIFIER, shiny);
         const gender = this.generateGender(basePokemon.gender.femaleRatio, basePokemon.gender.type);
+        const alphaSize = bossPokemon.options?.alpha ? GameConstants.ALPHA_MAX_SIZE : this.generateAlphaSize(player.region, EncounterType.dungeonBoss);
         if (shiny) {
             Notifier.notify({
                 message: `✨ You encountered a shiny ${PokemonHelper.displayName(name)}! ✨`,
@@ -187,8 +236,20 @@ class PokemonFactory {
                 setting: NotificationConstants.NotificationSetting.General.encountered_shiny,
             });
         }
+        if (alphaSize > 0) {
+            GameHelper.incrementObservable(App.game.statistics.alphaPokemonEncountered[id]);
+            const message = `You encountered an Alpha ${PokemonHelper.displayName(name)} (${alphaSize}% size)!`;
+            Notifier.notify({
+                message,
+                pokemonImage: PokemonHelper.getImage(id, shiny, gender, GameConstants.ShadowStatus.None),
+                type: NotificationConstants.NotificationOption.warning,
+                sound: NotificationConstants.NotificationSound.General.shiny_long,
+                setting: NotificationConstants.NotificationSetting.General.encountered_alpha,
+            });
+            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text: message }));
+        }
         const ep = GameConstants.BASE_EP_YIELD * GameConstants.DUNGEON_BOSS_EP_MODIFIER;
-        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep);
+        return new BattlePokemon(name, id, basePokemon.type1, basePokemon.type2, maxHealth, bossPokemon.level, catchRate, exp, new Amount(money, GameConstants.Currency.money), shiny, GameConstants.DUNGEON_BOSS_GEMS, gender, GameConstants.ShadowStatus.None, EncounterType.dungeonBoss, heldItem, ep, undefined, undefined, undefined, alphaSize);
     }
 
     public static generateTemporaryBattlePokemon(battle: TemporaryBattle, index: number): BattlePokemon {
@@ -395,6 +456,7 @@ class PokemonFactory {
         const gender = data.genderData
             ? this.generateGender(data.genderData.femaleRatio, data.genderData.type)
             : GameConstants.BattlePokemonGender.NoGender;
+        const alphaSize = gymPokemon.alpha ? GameConstants.ALPHA_MAX_SIZE : 0;
         const maxHealth = healthOverride ?? gymPokemon.maxHealth;
         const level = levelOverride ?? gymPokemon.level;
         const ep = epOverride ?? 0;
@@ -404,6 +466,18 @@ class PokemonFactory {
             GameHelper.incrementObservable(App.game.statistics.totalShinyTrainerPokemonSeen);
         }
 
+        if (alphaSize > 0) {
+            GameHelper.incrementObservable(App.game.statistics.alphaPokemonEncountered[data.id]);
+            const message = `You encountered an Alpha ${PokemonHelper.displayName(data.displayName ?? gymPokemon.name)} (${alphaSize}% size)!`;
+            Notifier.notify({
+                message,
+                pokemonImage: imagePath ? `assets/images/${imagePath}` : PokemonHelper.getImage(data.id, shiny, gender, gymPokemon.shadow),
+                type: NotificationConstants.NotificationOption.warning,
+                sound: NotificationConstants.NotificationSound.General.shiny_long,
+                setting: NotificationConstants.NotificationSetting.General.encountered_alpha,
+            });
+            App.game.logbook.newLog(LogBookTypes.ALPHA, createLogContent.notTranslated({ text: message }));
+        }
         return new BattlePokemon(
             gymPokemon.name,
             data.id,
@@ -423,7 +497,8 @@ class PokemonFactory {
             ep,
             data.displayName,
             imagePath,
-            data.incrementDefeatedStatistic
+            data.incrementDefeatedStatistic,
+            alphaSize
         );
     }
 }

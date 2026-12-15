@@ -465,6 +465,16 @@ class AchievementHandler {
         AchievementHandler.addAchievement('Doctor in Training', 'Have 250 Pokémon Resistant to Pokérus.', new PokerusStatusRequirement(250, GameConstants.Pokerus.Resistant), 1);
         AchievementHandler.addAchievement('I Should Open My Own Pokémon Center', 'Have 500 Pokémon Resistant to Pokérus.', new PokerusStatusRequirement(500, GameConstants.Pokerus.Resistant), 1.5);
 
+        AchievementHandler.addAchievement('An Eye for Alphas', 'Capture 50 Alpha Pokémon at a size of at least 75%.', new AlphaSizeRequirement(50, 75), 3, GameConstants.Region.hisui);
+        AchievementHandler.addAchievement('Alpha Survey Expert', 'Capture 100 Alpha Pokémon at a size of at least 75%.', new AlphaSizeRequirement(100, 75), 5, GameConstants.Region.hisui);
+        AchievementHandler.addAchievement('Hisui’s Largest', 'Capture 150 Alpha Pokémon at a size of at least 75%.', new AlphaSizeRequirement(150, 75), 8, GameConstants.Region.hisui);
+
+        const hisuiAlphaRoster = PokemonLocations.getWildPokemonIdsByRegion(GameConstants.Region.hisui).size;
+        AchievementHandler.addAchievement('Alpha Field Notes', `Capture ${Math.floor(hisuiAlphaRoster * 0.1)} unique Alpha Pokémon.`, new AlphaSizeRequirement(Math.floor(hisuiAlphaRoster * 0.1), 1), 1, GameConstants.Region.hisui);
+        AchievementHandler.addAchievement('Alpha Field Survey', `Capture ${Math.floor(hisuiAlphaRoster * 0.33)} unique Alpha Pokémon.`, new AlphaSizeRequirement(Math.floor(hisuiAlphaRoster * 0.33), 1), 2, GameConstants.Region.hisui);
+        AchievementHandler.addAchievement('Alpha Field Guide', `Capture ${Math.floor(hisuiAlphaRoster * 0.67)} unique Alpha Pokémon.`, new AlphaSizeRequirement(Math.floor(hisuiAlphaRoster * 0.67), 1), 4, GameConstants.Region.hisui);
+        AchievementHandler.addAchievement('Alpha Field Census', `Capture ${hisuiAlphaRoster} unique Alpha Pokémon.`, new AlphaSizeRequirement(hisuiAlphaRoster, 1), 6, GameConstants.Region.hisui);
+
         AchievementHandler.addAchievement('In the Shadow of Giants', 'Capture your first Shadow Pokémon', new ShadowPokemonRequirement(1), 1, GameConstants.ExtraAchievementCategories.orre);
         AchievementHandler.addAchievement('That\'s some Shady Pokémon! Do You Want to Sell Them?', 'Capture 10 unique Shadow Pokémon', new ShadowPokemonRequirement(10), 2, GameConstants.ExtraAchievementCategories.orre);
         AchievementHandler.addAchievement('Now Go Purify Them!', 'Capture 51 unique Shadow Pokémon', new ShadowPokemonRequirement(51), 4, GameConstants.ExtraAchievementCategories.orre);
@@ -900,6 +910,14 @@ class AchievementHandler {
             'Catch a shiny Pokémon in a Safari Zone with your last ball.',
             new DummyRequirement(),
             'One ball left, one chance to make it shine'
+        );
+
+        AchievementHandler.addSecretAchievement(
+            'Small but Mighty',
+            'Catch an Alpha Pokémon at exactly 1% size.',
+            new DummyRequirement(),
+            'Even the smallest Alpha can make a big impression.',
+            true
         );
 
         // Special Furfrou forms resisted

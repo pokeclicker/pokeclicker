@@ -32,6 +32,7 @@ class Breeding implements Feature {
             ['Fennekin', 'Litleo'],
             ['Litten', 'Salandit'],
             ['Scorbunny', 'Sizzlipede'],
+            ['Hisuian Growlithe'], // Hisui
             ['Fuecoco', 'Charcadet'],
         ],
         [GameConstants.EggItemType.Water_egg]: [
@@ -43,6 +44,7 @@ class Breeding implements Feature {
             ['Froakie', 'Clauncher', 'Skrelp'],
             ['Popplio', 'Wimpod', 'Mareanie'],
             ['Sobble', 'Chewtle', 'Arrokuda'],
+            ['Basculin (White-Striped)'], // Hisui
             ['Quaxly'],
         ],
         [GameConstants.EggItemType.Grass_egg]: [
@@ -54,6 +56,7 @@ class Breeding implements Feature {
             ['Chespin', 'Skiddo', 'Phantump'],
             ['Rowlet', 'Morelull', 'Fomantis'],
             ['Grookey', 'Gossifleur','Applin'],
+            [], // Hisui
             ['Sprigatito'],
         ],
         [GameConstants.EggItemType.Fighting_egg]: [
@@ -65,6 +68,7 @@ class Breeding implements Feature {
             ['Pancham', 'Hawlucha'],
             ['Crabrawler', 'Stufful'],
             ['Falinks', 'Clobbopus', 'Galarian Farfetch\'d'],
+            ['Hisuian Sneasel'], // Hisui
         ],
         [GameConstants.EggItemType.Electric_egg]: [
             ['Magnemite', 'Pikachu', 'Voltorb', 'Electabuzz'],
@@ -75,6 +79,7 @@ class Breeding implements Feature {
             ['Helioptile', 'Dedenne'],
             ['Togedemaru'],
             ['Toxel', 'Pincurchin', 'Morpeko'],
+            ['Hisuian Voltorb'], // Hisui
         ],
         [GameConstants.EggItemType.Dragon_egg]: [
             ['Dratini', 'Dragonair', 'Dragonite'],
@@ -85,6 +90,7 @@ class Breeding implements Feature {
             ['Goomy', 'Sliggoo', 'Goodra'],
             ['Turtonator', 'Drampa', 'Jangmo-o', 'Hakamo-o', 'Kommo-o'],
             ['Dreepy', 'Drakloak', 'Dragapult', 'Duraludon'],
+            ['Hisuian Sliggoo', 'Hisuian Goodra'], // Hisui
             ['Frigibax', 'Arctibax', 'Baxcalibur'],
         ],
         [GameConstants.EggItemType.Mystery_egg]: [
@@ -96,6 +102,7 @@ class Breeding implements Feature {
             ['Carbink', 'Honedge'],
             ['Mudbray', 'Rockruff'],
             ['Rolycoly', 'Milcery'],
+            ['Hisuian Zorua', 'Hisuian Qwilfish'], // Hisui
         ],
     };
 

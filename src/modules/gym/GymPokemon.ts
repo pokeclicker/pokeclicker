@@ -12,7 +12,12 @@ export default class GymPokemon {
     shadow: GameConstants.ShadowStatus;
     requirements: Requirement[];
 
-    constructor(name: PokemonNameType, maxHealth: number, level: number, requirements: Requirement | Requirement[] = [], shiny?: boolean, shadow = GameConstants.ShadowStatus.None) {
+    constructor(name: PokemonNameType,
+        maxHealth: number, level: number,
+        requirements: Requirement | Requirement[] = [],
+        shiny?: boolean,
+        shadow = GameConstants.ShadowStatus.None,
+        public alpha = false) {
         this.name = name;
         this.maxHealth = maxHealth;
         this.level = level;

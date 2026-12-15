@@ -75,6 +75,8 @@
                                             <!-- /ko -->
                                             <img class="shadow-icon ml-1" src="assets/images/status/shadow.svg" title="Shadow" data-bind="visible: $data.shadow == GameConstants.ShadowStatus.Shadow"/>
                                             <img class="shadow-icon ml-1" src="assets/images/status/purified.svg" title="Purified" data-bind="visible: $data.shadow == GameConstants.ShadowStatus.Purified"/>
+                                            <img class="shadow-icon ml-1" src="assets/images/status/alpha.svg" alt="Alpha"
+                                                data-bind="visible: $data.alphaSize > 0, attr: { title: `Alpha size: ${$data.alphaSize}%` }"/>
                                             <img class="ml-1" data-bind="visible: $data.pokerus, attr: { src: `assets/images/breeding/pokerus/${GameConstants.Pokerus[$data.pokerus]}.png`},
                                                 tooltip: {
                                                     title:  `EVs: ${$data.evs().toLocaleString('en-US')}`,

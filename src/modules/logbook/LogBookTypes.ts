@@ -12,6 +12,10 @@ export const LogBookTypes: Record<string, LogBookType> = {
         display: 'warning',
         label: 'SHINY',
     },
+    ALPHA: {
+        display: 'alpha',
+        label: 'ALPHA',
+    },
     CAUGHT: {
         display: 'success',
         label: 'CAUGHT',

@@ -27,6 +27,13 @@ enum PokemonLocationType {
     SafariItem
 }
 
+type DungeonCatchLocation = { dungeon: string; requirements?: Requirement };
+type RoamingCatchLocation = {
+    region: GameConstants.Region;
+    requirements?: Requirement;
+    roamingGroup: typeof RoamingPokemonList.roamerGroups[number][number];
+};
+
 class PokemonLocations {
     /*
     PRETTY MUCH ONLY USED BY THE BOT BELOW
@@ -97,12 +104,12 @@ class PokemonLocations {
         return cacheLine[pokemonName] as {[name: string]: Array<object>};
     }
 
-    public static getPokemonDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): Array<object> {
-        const cache = this.getRegionalCache<object[]>(this.getPokemonDungeons.name);
+    public static getPokemonDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): DungeonCatchLocation[] {
+        const cache = this.getRegionalCache<DungeonCatchLocation[]>(this.getPokemonDungeons.name);
         if (cache[maxRegion]) {
             return cache[maxRegion][pokemonName];
         }
-        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<object>);
+        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<DungeonCatchLocation>);
         Object.entries(dungeonList).forEach(([dungeonName, dungeon]) => {
             // If we only want to check up to a maximum region
             if (maxRegion != GameConstants.Region.none) {
@@ -131,12 +138,12 @@ class PokemonLocations {
         return cacheLine[pokemonName];
     }
 
-    public static getPokemonBossDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): Array<object> {
-        const cache = this.getRegionalCache<object[]>(this.getPokemonBossDungeons.name);
+    public static getPokemonBossDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): DungeonCatchLocation[] {
+        const cache = this.getRegionalCache<DungeonCatchLocation[]>(this.getPokemonBossDungeons.name);
         if (cache[maxRegion]) {
             return cache[maxRegion][pokemonName];
         }
-        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<object>);
+        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<DungeonCatchLocation>);
         Object.entries(dungeonList).forEach(([dungeonName, dungeon]) => {
             // If we only want to check up to a maximum region
             if (maxRegion != GameConstants.Region.none) {
@@ -157,12 +164,12 @@ class PokemonLocations {
         return cacheLine[pokemonName];
     }
 
-    public static getPokemonChestDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): Array<object> {
-        const cache = this.getRegionalCache<object[]>(this.getPokemonChestDungeons.name);
+    public static getPokemonChestDungeons(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): DungeonCatchLocation[] {
+        const cache = this.getRegionalCache<DungeonCatchLocation[]>(this.getPokemonChestDungeons.name);
         if (cache[maxRegion]) {
             return cache[maxRegion][pokemonName];
         }
-        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<object>);
+        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<DungeonCatchLocation>);
         Object.entries(dungeonList).forEach(([dungeonName, dungeon]) => {
             // If we only want to check up to a maximum region
             if (maxRegion != GameConstants.Region.none) {
@@ -252,12 +259,12 @@ class PokemonLocations {
         return cacheLine[pokemonName];
     }
 
-    public static getPokemonRoamingRegions(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): Array<object> {
-        const cache = this.getRegionalCache<object[]>(this.getPokemonRoamingRegions.name);
+    public static getPokemonRoamingRegions(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): RoamingCatchLocation[] {
+        const cache = this.getRegionalCache<RoamingCatchLocation[]>(this.getPokemonRoamingRegions.name);
         if (cache[maxRegion]) {
             return cache[maxRegion][pokemonName];
         }
-        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<object>);
+        const cacheLine = this.initRegionalCacheLine(cache, maxRegion, Array<RoamingCatchLocation>);
         Object.entries(RoamingPokemonList.list).forEach(([region, regionArr]) => {
             if (maxRegion != GameConstants.Region.none && (+region) > maxRegion) {
                 return false;
@@ -276,6 +283,19 @@ class PokemonLocations {
             });
         });
         return cacheLine[pokemonName];
+    }
+
+    public static getWildPokemonIdsByRegion(region: GameConstants.Region): Set<number> {
+        const dungeons = new Set(GameConstants.RegionDungeons[region]);
+        const isLocalDungeon = ({ dungeon }: DungeonCatchLocation) => dungeons.has(dungeon);
+        const pokemon = pokemonList.filter(({ name, catchRate }) => catchRate > 0 && (
+            this.getPokemonRegionRoutes(name, region)[region]?.length
+            || this.getPokemonRoamingRegions(name, region).some(location => location.region === region)
+            || this.getPokemonDungeons(name, region).some(isLocalDungeon)
+            || this.getPokemonBossDungeons(name, region).some(isLocalDungeon)
+            || this.getPokemonChestDungeons(name, region).some(isLocalDungeon)
+        ));
+        return new Set(pokemon.map(({ id }) => id));
     }
 
     public static getPokemonParents(pokemonName: PokemonNameType, maxRegion: GameConstants.Region = GameConstants.Region.none): Array<string> {

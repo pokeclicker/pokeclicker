@@ -39,6 +39,7 @@ import areaStatus from '../enums/AreaStatus';
 import ObtainedKeyItemRequirement from '../requirements/ObtainedKeyItemRequirement';
 import KeyItemType from '../enums/KeyItemType';
 import MultiSelectSetting from './MultiSelectSetting';
+import TemporaryBattleRequirement from '../requirements/TemporaryBattleRequirement';
 
 export default Settings;
 
@@ -206,6 +207,7 @@ Settings.add(new CssVariableSetting('incomplete', 'Incomplete Area', [], '#ff910
 Settings.add(new CssVariableSetting('questAtLocation', 'Quest at Location', [], '#55ff00'));
 Settings.add(new CssVariableSetting('uncaughtPokemon', 'Uncaught Pokémon', [], '#3498db'));
 Settings.add(new CssVariableSetting('uncaughtShadowPokemon', 'Uncaught Shadow Pokémon', [], '#a11131', new QuestLineStartedRequirement('Shadows in the Desert')));
+Settings.add(new CssVariableSetting('uncaughtAlphaPokemon', 'Uncaught Alpha Pokémon', [], '#dd4957', new TemporaryBattleRequirement('Alpha Kricketune')));
 Settings.add(new CssVariableSetting('uncaughtShinyPokemonAndMissingAchievement', 'Uncaught Shiny Pokémon and Missing Achievement', [], '#c939fe'));
 Settings.add(new CssVariableSetting('uncaughtShinyPokemon', 'Uncaught Shiny Pokémon', [], '#ffee00'));
 Settings.add(new CssVariableSetting('missingAchievement', 'Missing Achievement', [], '#57e3ff'));
@@ -592,7 +594,7 @@ Object.keys(LogBookTypes).forEach((logBookType) => {
 
 Settings.add(new BooleanSetting('catchFilters.initialEnabled', 'New Catch Filters initially enabled', false));
 Settings.add(new BooleanSetting('catchFilters.invertPriorityOrder', 'Catch Filters priority inverted (bottom-to-top)', false));
-Settings.add(new BooleanSetting('breedingEfficiencyAllModifiers', 'Include Attack modifiers (Held Item, EVs, Shadow/Purified) in Attack Bonus and Breeding Efficiency', true));
+Settings.add(new BooleanSetting('breedingEfficiencyAllModifiers', 'Include Attack modifiers (Held Item, EVs, Shadow/Purified, Alpha) in Attack Bonus and Breeding Efficiency', true));
 
 // Modal Collapsible Panels
 ModalCollapseList.forEach((collapse) => {

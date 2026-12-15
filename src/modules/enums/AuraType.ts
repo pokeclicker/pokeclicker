@@ -13,6 +13,7 @@ enum AuraType {
     Decay,
     Xp,
     Pickup,
+    AlphaSize,
 }
 
 export default AuraType;

@@ -44,6 +44,7 @@ const NotificationConstants = {
     NotificationSetting: {
         General: {
             encountered_shiny: new NotificationSetting('notification.encountered_shiny', 'Encountered a shiny Pokémon', true),
+            encountered_alpha: new NotificationSetting('notification.encountered_alpha', 'Encountered an Alpha Pokémon', true),
             encountered_roaming: new NotificationSetting('notification.encountered_roaming', 'Encountered a roaming Pokémon', true),
             quest_ready_to_complete: new NotificationSetting('notification.quest_ready_to_complete', 'Quest is ready to be completed', true),
             quest_completed: new NotificationSetting('notification.quest_completed', 'Quest completed', true),

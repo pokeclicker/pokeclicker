@@ -58,6 +58,7 @@ export default class BattlePokemon implements EnemyPokemonInterface {
         displayName?: string,
         private image?: string,
         private incrementDefeatedStatistic = true,
+        public alphaSize = 0,
     ) {
         this.health = ko.observable(maxHealth);
         this.maxHealth = ko.observable(maxHealth);
@@ -82,6 +83,9 @@ export default class BattlePokemon implements EnemyPokemonInterface {
     public defeat(trainer = false): void {
         if (this.incrementDefeatedStatistic) {
             PokemonHelper.incrementPokemonStatistics(this.id, GameConstants.PokemonStatisticsType.Defeated, this.shiny, this.gender, this.shadow);
+            if (this.alphaSize) {
+                GameHelper.incrementObservable(App.game.statistics.totalAlphaPokemonDefeated);
+            }
         }
 
         if (this.reward.amount > 0) {

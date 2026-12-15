@@ -9,6 +9,7 @@ import CustomRequirement from '../requirements/CustomRequirement';
 import PokemonType from '../enums/PokemonType';
 import EncounterType from '../enums/EncounterType';
 import QuestLineStepCompletedRequirement from '../requirements/QuestLineStepCompletedRequirement';
+import TemporaryBattleRequirement from '../requirements/TemporaryBattleRequirement';
 import PokemonCategories from '../party/Category';
 
 class PokeballFilterOption<T, M = T> {
@@ -32,6 +33,12 @@ class PokeballFilterOption<T, M = T> {
 
 const tempShadowRequirement = new QuestLineStepCompletedRequirement('Shadows in the Desert', 3);
 
+export enum AlphaFilter {
+    Not = 'Not',
+    Larger = 'Larger',
+    Any = 'Any',
+}
+
 const encounterTypeRequirements: Partial<Record<EncounterType, Requirement>> = {
     [EncounterType.trainer]: tempShadowRequirement,
     [EncounterType.ultraBeast]: new QuestLineStepCompletedRequirement('Ultra Beast Hunt', 2),
@@ -47,6 +54,28 @@ export const pokeballFilterOptions = {
         (isShiny) => `Are ${
             isShiny ? '' : 'not '
         }Shiny`,
+    ),
+
+    alpha: new PokeballFilterOption<AlphaFilter, [number, number]>(
+        (mode: AlphaFilter | boolean = AlphaFilter.Any) => new Setting(
+            'pokeballFilterAlpha',
+            'Alpha',
+            Object.values(AlphaFilter).map(value => new SettingOption(value, value)),
+            typeof mode === 'boolean' ? (mode ? AlphaFilter.Any : AlphaFilter.Not) : mode,
+        ),
+        (mode) => ({
+            [AlphaFilter.Not]: 'Are not Alpha',
+            [AlphaFilter.Larger]: 'Are larger than your Alpha record, or are your first Alpha for that Pokémon',
+            [AlphaFilter.Any]: 'Are Alpha',
+        })[mode],
+        new TemporaryBattleRequirement('Alpha Kricketune'),
+        (mode, [size, record]) => {
+            switch (mode) {
+                case AlphaFilter.Not: return size === 0;
+                case AlphaFilter.Larger: return size > record;
+                case AlphaFilter.Any: return size > 0;
+            }
+        },
     ),
 
     shadow: new PokeballFilterOption<boolean>(

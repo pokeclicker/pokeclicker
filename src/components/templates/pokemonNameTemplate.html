@@ -1,4 +1,6 @@
 <script type="text/html" id="pokemonNameTemplate">
+    <img height="18" src="assets/images/status/alpha.svg" alt="Alpha"
+        data-bind="visible: $data.pokemon.alphaSize > 0, attr: { title: `Alpha size: ${$data.pokemon.alphaSize}%` }"/>
     <knockout data-bind="text: $data.pokemon.displayName"></knockout>
     <knockout data-bind="template: { name: 'pokemonGenderTemplate', data: { 'pokemon': $data.pokemon } }">Pokémon gender</knockout>
 </script>

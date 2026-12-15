@@ -10,6 +10,7 @@
 /// <reference path="./questTypes/MineLayersQuest.ts" />
 /// <reference path="./questTypes/MineItemsQuest.ts" />
 /// <reference path="./questTypes/CatchShiniesQuest.ts" />
+/// <reference path="./questTypes/CaptureAlphaPokemonQuest.ts" />
 /// <reference path="./questTypes/CatchShadowsQuest.ts" />
 /// <reference path="./questTypes/DefeatGymQuest.ts" />
 /// <reference path="./questTypes/DefeatDungeonQuest.ts" />
@@ -38,6 +39,7 @@ class QuestHelper {
         UsePokeballQuest,
         UseOakItemQuest,
         HarvestBerriesQuest,
+        CaptureAlphaPokemonQuest,
     }
 
     public static createQuest(questType: string, data?: any[]): Quest {

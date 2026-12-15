@@ -141,12 +141,13 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         const evsMultiplier = this.calculateEVAttackBonus();
         const heldItemMultiplier = this.heldItemAttackBonus();
         const shadowMultiplier = this.shadowAttackBonus();
-        return Math.max(1, Math.floor((this.baseAttack * attackBonusMultiplier + this.attackBonusAmount) * levelMultiplier * evsMultiplier * heldItemMultiplier * shadowMultiplier));
+        const alphaMultiplier = this.alphaBonus();
+        return Math.max(1, Math.floor((this.baseAttack * attackBonusMultiplier + this.attackBonusAmount) * levelMultiplier * evsMultiplier * heldItemMultiplier * shadowMultiplier * alphaMultiplier));
     }
 
     public clickAttackBonus = ko.pureComputed((): number => {
-        // Caught + Shiny + Resistant + Purified
-        const bonus = 1 + +this.shiny + +(this.pokerus >= GameConstants.Pokerus.Resistant) + +(this.shadow == GameConstants.ShadowStatus.Purified);
+        // Caught + Shiny + Resistant + Purified + Alpha
+        const bonus = 1 + +this.shiny + +(this.pokerus >= GameConstants.Pokerus.Resistant) + +(this.shadow == GameConstants.ShadowStatus.Purified) + +(this.alphaSize > 0);
         const heldItemMultiplier = this.heldItem() instanceof HybridAttackBonusHeldItem ? (this.heldItem() as HybridAttackBonusHeldItem).clickAttackBonus : 1;
         return bonus * heldItemMultiplier;
     });
@@ -418,6 +419,16 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         return (this.evs() < 50) ? (1 + 0.01 * this.evs()) : (Math.pow(this.evs(), Math.log(1.5) / Math.log(50)));
     });
 
+    public get alphaSize(): number {
+        return App.game.statistics.alphaPokemonSize[this.id]();
+    }
+
+    alphaBonus = ko.pureComputed((): number => {
+        const size = this.alphaSize / GameConstants.ALPHA_MAX_SIZE;
+        const evProgress = Math.min(this.evs(), GameConstants.ALPHA_FULL_BONUS_EVS) / GameConstants.ALPHA_FULL_BONUS_EVS;
+        return 1 + GameConstants.ALPHA_MAX_ATTACK_BONUS * size * evProgress;
+    });
+
     getEggSteps = ko.pureComputed((): number => {
         const div = 300;
         const extraCycles = (this.vitaminsUsed[GameConstants.VitaminType.Calcium]() + this.vitaminsUsed[GameConstants.VitaminType.Protein]()) / 2;
@@ -430,7 +441,7 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         const proteinBoost = this.vitaminsUsed[GameConstants.VitaminType.Protein]();
         let attackBonus = (this.baseAttack * attackBonusPercent) + proteinBoost;
         if (Settings.getSetting('breedingEfficiencyAllModifiers').observableValue()) {
-            attackBonus *= this.calculateEVAttackBonus() * this.heldItemAttackBonus() * this.shadowAttackBonus();
+            attackBonus *= this.calculateEVAttackBonus() * this.heldItemAttackBonus() * this.shadowAttackBonus() * this.alphaBonus();
         }
         return attackBonus;
     });

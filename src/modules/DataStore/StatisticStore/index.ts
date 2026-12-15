@@ -39,6 +39,8 @@ export default class Statistics implements Saveable {
     // Pokemon
     totalPokemonCaptured: KnockoutObservable<number>;
     totalPokemonDefeated: KnockoutObservable<number>;
+    totalAlphaPokemonCaptured: KnockoutObservable<number>;
+    totalAlphaPokemonDefeated: KnockoutObservable<number>;
     totalPokemonEncountered: KnockoutObservable<number>;
     totalPokemonHatched: KnockoutObservable<number>;
     totalShinyPokemonCaptured: KnockoutObservable<number>;
@@ -149,12 +151,17 @@ export default class Statistics implements Saveable {
     shinyPokemonHatched: PokemonStats;
     shadowPokemonCaptured: PokemonStats;
     shadowPokemonDefeated: PokemonStats;
+    alphaPokemonSize: PokemonStats;
+    alphaPokemonEncountered: PokemonStats;
+    alphaPokemonCaptured: PokemonStats;
     npcTalkedTo: Record<string, KnockoutObservable<number>>;
     undergroundBatteryDischarges: Record<string, KnockoutObservable<number>>;
     undergroundSpecificItemsFound: Record<string, KnockoutObservable<number>>;
     undergroundSpecificLayersMined: Record<string, KnockoutObservable<number>>;
 
     observables = [
+        'totalAlphaPokemonCaptured',
+        'totalAlphaPokemonDefeated',
         'secondsPlayed',
         'clickAttacks',
         'questsCompleted',
@@ -226,6 +233,9 @@ export default class Statistics implements Saveable {
         'shinyPokemonHatched',
         'shadowPokemonCaptured',
         'shadowPokemonDefeated',
+        'alphaPokemonSize',
+        'alphaPokemonEncountered',
+        'alphaPokemonCaptured',
         'npcTalkedTo',
         'undergroundToolsUsed',
         'undergroundBatteryDischarges',
