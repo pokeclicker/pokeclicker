@@ -128,16 +128,8 @@ class PokemonFactory {
         return App.game.statistics.temporaryBattleDefeated[GameConstants.getTemporaryBattlesIndex('Alpha Kricketune')]() > 0;
     }
 
-    private static readonly alphaEncounterBonuses: Partial<Record<EncounterType, { spawnWeight: number; sizeBonus: number }>> = {
-        [EncounterType.route]: { spawnWeight: 1, sizeBonus: 0 },
-        [EncounterType.dungeon]: { spawnWeight: 3, sizeBonus: 5 },
-        [EncounterType.dungeonBoss]: { spawnWeight: 10, sizeBonus: 12 },
-        [EncounterType.mimic]: { spawnWeight: 10, sizeBonus: 12 },
-        [EncounterType.roamer]: { spawnWeight: 25, sizeBonus: 18 },
-    };
-
     private static generateAlphaSize(region: GameConstants.Region, encounterType: EncounterType): number {
-        const bonus = this.alphaEncounterBonuses[encounterType];
+        const bonus = GameConstants.ALPHA_ENCOUNTER_BONUSES[encounterType];
         if (region !== GameConstants.Region.hisui || !bonus || !this.canEncounterAlphas()
             || !Rand.chance(bonus.spawnWeight / GameConstants.ALPHA_CHANCE_BATTLE)) {
             return 0;

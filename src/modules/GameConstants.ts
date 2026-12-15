@@ -1,4 +1,5 @@
 import DayCyclePart from './dayCycle/DayCyclePart';
+import EncounterType from './enums/EncounterType';
 import MoonCyclePhase from './moonCycle/MoonCyclePhase';
 import { PokemonNameType } from './pokemons/PokemonNameType';
 
@@ -145,10 +146,6 @@ export const ROAMING_INCREASED_CHANCE = 3;
 
 // Shinies
 export const SHINY_CHANCE_BATTLE = 8192;
-export const ALPHA_CHANCE_BATTLE = 512;
-export const ALPHA_MAX_SIZE = 100;
-export const ALPHA_MAX_ATTACK_BONUS = 0.25;
-export const ALPHA_FULL_BONUS_EVS = 50;
 export const SHINY_CHANCE_DUNGEON = 4096;
 export const SHINY_CHANCE_STONE = 2048;
 export const SHINY_CHANCE_SAFARI = 1024;
@@ -157,6 +154,19 @@ export const SHINY_CHANCE_BATTLEFRONTIER = 1024;
 export const SHINY_CHANCE_BREEDING = 1024;
 export const SHINY_CHANCE_FARM = 1024;
 export const SHINY_CHANCE_REWARD = 1024;
+
+// Alphas
+export const ALPHA_CHANCE_BATTLE = 512;
+export const ALPHA_MAX_SIZE = 100;
+export const ALPHA_MAX_ATTACK_BONUS = 0.25;
+export const ALPHA_FULL_BONUS_EVS = 50;
+export const ALPHA_ENCOUNTER_BONUSES: Partial<Record<EncounterType, { spawnWeight: number; sizeBonus: number }>> = {
+    [EncounterType.route]: { spawnWeight: 1, sizeBonus: 0 },
+    [EncounterType.dungeon]: { spawnWeight: 3, sizeBonus: 5 },
+    [EncounterType.dungeonBoss]: { spawnWeight: 10, sizeBonus: 12 },
+    [EncounterType.mimic]: { spawnWeight: 10, sizeBonus: 12 },
+    [EncounterType.roamer]: { spawnWeight: 25, sizeBonus: 18 },
+};
 
 export const ITEM_PRICE_MULTIPLIER = 1.00045;
 export const ITEM_PRICE_DEDUCT = 1.0005;
