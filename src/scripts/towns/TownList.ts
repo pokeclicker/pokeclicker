@@ -10278,7 +10278,7 @@ const Volo8 = new NPC('Pokémon Wielder Volo', [
     'Now hand over the plates you gathered! I will be the one to bring them all together! My desire to meet Arceus cannot be contained any longer! I need to know what it is! I MUST know what it is!',
     'If I can meet Arceus myself, then I may also be able to subjugate its power... And using that, I will attempt to create a new, better world! ',
 ], {
-    image: 'assets/images/npcs/Pokémon Wielder Volo.png',
+    image: 'assets/images/npcs/Volo.png',
     requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Volo\'s Dream', 13), new QuestLineStepCompletedRequirement('Volo\'s Dream', 15, GameConstants.AchievementOption.less)]),
 });
 
@@ -10320,6 +10320,11 @@ const ForcesCogita3 = new NPC('Cogita', [
     image: 'assets/images/npcs/Cogita.png',
     requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Incarnate Forces of Hisui', 4), new QuestLineCompletedRequirement('Incarnate Forces of Hisui', GameConstants.AchievementOption.less)]),
 });
+
+const HisuiRoamerNPC = new RoamerNPC('Cogita', [
+    'You wish to know where the winds have carried them, do you?',
+    'I would begin my search at <b>{ROUTE_NAME}</b>. These Pokémon have been sighted there more often of late.',
+], GameConstants.Region.hisui, RoamingPokemonList.findGroup(GameConstants.Region.hisui, GameConstants.HisuiSubRegions.Hisui), 'assets/images/npcs/Cogita.png');
 
 const azureFlute = new NPC('Investigate your Azure Flute',
     [
@@ -10376,7 +10381,7 @@ const ArceusMedi = new NPC('Medi',
         'The Pokémon - It gave me a flower and then set off walking. It’s called a Gracidea flower.',
         'I brought a Gracidea with me. If you need one to search for that Pokémon, I can sell you one here for 200,000 Farm Points.',
     ], {
-        image: 'assets/images/npcs/Medi.png',
+        image: 'assets/images/npcs/Diamond Clan Member.png',
         requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 7), new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 8, GameConstants.AchievementOption.less)]),
     });
 
@@ -10388,7 +10393,7 @@ const ArceusCael = new NPC('Cael',
         'I saw it near the Clamberclaw Cliffs, partway up Mount Coronet... And it was when I was out walking alone at night, just like the old stories all say.',
         'Be careful if you go in search of it... I wouldn’t want you to lose your life over this',
     ], {
-        image: 'assets/images/npcs/Cael.png',
+        image: 'assets/images/npcs/Pearl Clan Member.png',
         requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 10), new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 12, GameConstants.AchievementOption.less)]),
     });
 
@@ -10751,7 +10756,7 @@ TownList['Ancient Retreat'] = new Town(
     [],
     {
         requirements: [new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 2)],
-        npcs: [Cogita1, Cogita3, Cogita4, ForcesCogita2, ForcesCogita3],
+        npcs: [Cogita1, Cogita3, Cogita4, ForcesCogita2, ForcesCogita3, HisuiRoamerNPC],
     }
 );
 TownList['Stone Portal'] = new Town(

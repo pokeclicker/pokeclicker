@@ -4215,7 +4215,7 @@ Routes.add(new RegionRoute(
 Routes.add(new RegionRoute(
     'Whiteout Valley', Region.hisui, 47,
     new RoutePokemon({
-        land: ['Aipom', 'Snorunt', 'Bergmite'],
+        land: ['Aipom', 'Snorunt', 'Bergmite', 'Alolan Vulpix'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)'],
     }),
     [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 62)],

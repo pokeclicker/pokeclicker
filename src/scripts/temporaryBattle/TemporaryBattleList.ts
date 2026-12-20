@@ -6977,6 +6977,7 @@ TemporaryBattleList['Space-Time Rift'] = new TemporaryBattle(
     undefined,
     {
         hideTrainer: true,
+        imageName: 'specialNPCs/Wormhole',
     }
 );
 TemporaryBattleList['Charm 2'] = new TemporaryBattle(

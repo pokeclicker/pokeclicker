@@ -13622,6 +13622,10 @@ dungeonList['Floaro Gardens'] = new Dungeon('Floaro Gardens',
         new DungeonBossPokemon('Beautifly', 177688690, 31, {weight: 2}),
         new DungeonBossPokemon('Dustox', 177688690, 31, {weight: 2}),
         new DungeonBossPokemon('Shaymin (Land)', 313079487, 70, { hide: true, requirement: new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 9) }),
+        new DungeonBossPokemon('Shaymin (Sky)', 313079487, 70, { hide: true, requirement: new MultiRequirement([
+            new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 10),
+            new ObtainedPokemonRequirement('Shaymin (Sky)'),
+        ]) }),
     ],
     2550000, 1);
 
