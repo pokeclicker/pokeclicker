@@ -10418,6 +10418,16 @@ const PlayAzureFlute = new NPC('Play the Azure Flute',
         requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 15), new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 16, GameConstants.AchievementOption.less)]),
     });
 
+const DistortionMai = new NPC('Warden Mai', [
+    'Munchlax led me straight to a space-time distortion this morning. I thought he’d caught the scent of some Berries, but there was a whole outbreak of Pokémon inside!',
+    'Look for a golden swirl on your map of Hisui. Select it to enter the dungeon. You’ll find Pokémon from the nearby route alongside some very unusual visitors. Keep an eye out for Alphas!',
+    'You have an hour to explore. Time counts down even at the entrance, but you can leave and come back to save what’s left. At midnight, the distortion vanishes either way.',
+    'Only one distortion can be open at a time. Once it closes or you dismiss it, check your map at the next four-hour mark, counting from midnight.',
+], {
+    image: 'assets/images/npcs/Mai.png',
+    requirement: new QuestLineCompletedRequirement('The Origin of Sinnoh'),
+});
+
 const Tsumugi = new NPC('Tsumugi', [
     'I counted the gate guards twice this morning. The second time, I counted three Bidoof as well.',
     'They were inspecting the timber. Very thorough work, judging by the tooth marks.',
@@ -10536,7 +10546,7 @@ TownList['Jubilife Village'] = new Town(
     [JubilifeVillageShop, new ShardTraderShop(GameConstants.ShardTraderLocations['Jubilife Village']), TemporaryBattleList['Volo 1'], TemporaryBattleList['Akari 1'], TemporaryBattleList['Akari 2'], TemporaryBattleList.Adaman, TemporaryBattleList['Akari 3']],
     {
         requirements: [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 2)],
-        npcs: [Laventon3, Cyllene1, Volo1, Akari2, Akari3, Ingo, Akari4, ArceusLaventonGiratina, ArceusVessa, Tsumugi],
+        npcs: [Laventon3, Cyllene1, Volo1, Akari2, Akari3, Ingo, Akari4, ArceusLaventonGiratina, ArceusVessa, Tsumugi, DistortionMai],
     }
 );
 TownList['Galaxy Hall'] = new Town(
@@ -10979,6 +10989,21 @@ TownList['Eternal Battle Reverie'] = new DungeonTown(
     GameConstants.HisuiSubRegions.Hisui,
     [new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 16)],
     [TemporaryBattleList.Arceus, new GenericTraderShop('UnlockArceusPower', 'Unlock Arceus\' Power', false, [new TemporaryBattleRequirement('Arceus')])]
+);
+
+TownList['Space-Time Distortion'] = new DungeonTown(
+    'Space-Time Distortion',
+    GameConstants.Region.hisui,
+    GameConstants.HisuiSubRegions.Hisui,
+    [
+        new CustomRequirement(ko.pureComputed(() => !!App.game.spaceTimeDistortion.active()), true, 'Wait for a space-time distortion to form in Hisui.'),
+        new CustomRequirement(ko.pureComputed(() => {
+            const distortion = App.game.spaceTimeDistortion.active();
+            return !distortion || MapHelper.accessToRoute(distortion.route, GameConstants.Region.hisui);
+        }), true, 'Unlock the route where the space-time distortion formed.'),
+    ],
+    [],
+    { ignoreAreaStatus: true }
 );
 
 //Paldea Shops

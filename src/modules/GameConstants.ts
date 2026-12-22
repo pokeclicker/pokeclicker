@@ -153,6 +153,8 @@ export const SHINY_CHANCE_BREEDING = 1024;
 export const SHINY_CHANCE_FARM = 1024;
 export const SHINY_CHANCE_REWARD = 1024;
 
+export const SPACE_TIME_DISTORTION_INTERVAL_HOURS = 4;
+
 export const ITEM_PRICE_MULTIPLIER = 1.00045;
 export const ITEM_PRICE_DEDUCT = 1.0005;
 
@@ -1816,18 +1818,19 @@ export const HisuiDungeons = [
     'Ancient Lake Acuity',
     'Temple of Sinnoh',
     'Turnback Cave',
-    'Eternal Battle Reverie', // 213
+    'Eternal Battle Reverie',
+    'Space-Time Distortion', // 215
 ];
 
 export const PaldeaDungeons = [
-    'Inlet Grotto', // 214
+    'Inlet Grotto', // 216
     'Glaseado Mountain',
     'Grasswither Shrine',
     'Icerend Shrine',
     'Groundblight Shrine',
     'Firescourge Shrine',
     'Area Zero',
-    'Area Zero Depths', // 221
+    'Area Zero Depths', // 223
 ];
 
 export const RegionDungeons = [

@@ -3575,4 +3575,11 @@
     })
     %>
 
+    <!-- Keep the active marker above neighbouring routes and towns. -->
+    <!-- ko with: App.game.spaceTimeDistortion.active -->
+    <use class="clickable" data-bind="attr: { href: '#distortion-route-' + route },
+        click: () => MapHelper.moveToTown('Space-Time Distortion'),
+        event: { mouseenter: () => GameController.showMapTooltip('Space-Time Distortion · ' + App.game.spaceTimeDistortion.routeName), mouseleave: GameController.hideMapTooltip }">
+    </use>
+    <!-- /ko -->
 </g>

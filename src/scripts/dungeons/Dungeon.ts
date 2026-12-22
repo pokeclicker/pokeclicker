@@ -14531,6 +14531,45 @@ dungeonList['Eternal Battle Reverie'] = new Dungeon('Eternal Battle Reverie',
     3824000, 54, undefined, { requirement: new QuestLineCompletedRequirement('Arceus: The Deified Pokémon') });
 
 
+//DT Cost and HP are dynamically calculated by Route
+dungeonList['Space-Time Distortion'] = new Dungeon('Space-Time Distortion',
+    [],
+    {
+        common: [
+            { loot: 'Red Shard' },
+            { loot: 'Blue Shard' },
+            { loot: 'Green Shard' },
+        ],
+        rare: [
+            { loot: 'Star Piece' },
+            { loot: 'Max Revive' },
+            { loot: 'Hard Stone' },
+            { loot: 'Odd Keystone' },
+        ],
+        epic: [
+            { loot: 'Water_stone' },
+            { loot: 'Fire_stone' },
+            { loot: 'Thunder_stone' },
+            { loot: 'Leaf_stone' },
+            { loot: 'Moon_stone' },
+            { loot: 'Sun_stone' },
+            { loot: 'Dusk_stone' },
+            { loot: 'Shiny_stone' },
+            { loot: 'Dawn_stone' },
+            { loot: 'Ice_stone' },
+        ],
+        legendary: [
+            { loot: 'Upgrade' },
+            { loot: 'Dubious_disc' },
+            { loot: 'Electirizer' },
+            { loot: 'Magmarizer' },
+            { loot: 'Protector' },
+            { loot: 'Linking_cord' },
+        ],
+    },
+    64144776, [],
+    3824000, 54, undefined, { achievement: false });
+
 // Paldea Dungeons
 dungeonList['Inlet Grotto'] = new Dungeon('Inlet Grotto',
     ['Diglett', 'Houndour', 'Yungoos'],

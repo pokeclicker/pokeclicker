@@ -39,6 +39,7 @@ class Game implements TmpGameType {
     public achievementTracker: AchievementTracker;
     public challenges: Challenges;
     public battleFrontier: BattleFrontier;
+    public spaceTimeDistortion: SpaceTimeDistortion;
     public multiplier: Multiplier;
     public saveReminder: SaveReminder;
     public battleCafe: BattleCafeSaveObject;
@@ -79,6 +80,7 @@ class Game implements TmpGameType {
         this.achievementTracker = new AchievementTracker();
         this.challenges = new Challenges();
         this.battleFrontier = new BattleFrontier();
+        this.spaceTimeDistortion = new SpaceTimeDistortion();
         this.saveReminder = new SaveReminder();
         this.battleCafe = new BattleCafeSaveObject();
         this.dreamOrbController = new DreamOrbController();
@@ -171,6 +173,7 @@ class Game implements TmpGameType {
 
         // If the player isn't on a route, they're in a town/dungeon
         this.gameState = player.route ? GameConstants.GameState.fighting : GameConstants.GameState.town;
+        this.spaceTimeDistortion.initialize();
     }
 
     computeOfflineEarnings() {
@@ -409,6 +412,8 @@ class Game implements TmpGameType {
             AchievementHandler.checkAchievements();
             GameHelper.incrementObservable(App.game.statistics.secondsPlayed);
         }
+
+        this.spaceTimeDistortion.tick();
 
         // Battles
         switch (this.gameState) {
