@@ -351,7 +351,7 @@ class Quests implements Saveable {
                                 if (questLine?.initial[i] === true) {
                                     return q.complete(true);
                                 }
-                                q.initial(questLine?.initial[i] ?? 0);
+                                q.initial(q.initialValue ?? questLine?.initial[i] ?? 0);
                             });
                         } else {
                             ql.resumeAt(questLine.quest, questLine.initial);

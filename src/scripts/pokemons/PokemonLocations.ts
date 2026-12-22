@@ -111,6 +111,10 @@ class PokemonLocations {
                     return false;
                 }
             }
+            if (dungeonName === 'Space-Time Distortion') {
+                SpaceTimeDistortionGenerator.getPossibleEnemies().forEach(name => cacheLine[name].push({ dungeon: dungeonName }));
+                return;
+            }
             // Dungeon Grunt
             dungeon.enemyList.forEach((enemy) => {
                 // Skip trainers
@@ -144,6 +148,10 @@ class PokemonLocations {
                 if (region > maxRegion) {
                     return false;
                 }
+            }
+            if (dungeonName === 'Space-Time Distortion') {
+                SpaceTimeDistortionGenerator.getPossibleBosses().forEach(name => cacheLine[name].push({ dungeon: dungeonName }));
+                return;
             }
             // Dungeon Boss
             dungeon.availableBosses(false, true).forEach(boss => {
