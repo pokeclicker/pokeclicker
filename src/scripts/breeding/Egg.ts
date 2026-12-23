@@ -63,7 +63,7 @@ class Egg implements Saveable {
 
         if (App.game?.party) {
             if (this.partyPokemon()) {
-                // Reduce total steps based on amount of Carbos used
+                // Reduce total steps based on amount of Carbos used and scroll held item
                 this.stepsRequired = this.partyPokemon().getEggSteps();
             } else {
                 // The Pokémon is not in our party - this might be a shop egg.
@@ -132,8 +132,9 @@ class Egg implements Saveable {
         if (partyPokemon) {
             // Increase attack
             const shinyMultiplier = shiny ? GameConstants.BREEDING_SHINY_ATTACK_MULTIPLIER : 1;
-            partyPokemon.attackBonusPercent += Math.max(1, Math.round((GameConstants.BREEDING_ATTACK_BONUS + partyPokemon.vitaminsUsed[GameConstants.VitaminType.Calcium]()) * (efficiency / 100)) * shinyMultiplier);
-            partyPokemon.attackBonusAmount += Math.max(0, Math.round(partyPokemon.vitaminsUsed[GameConstants.VitaminType.Protein]() * (efficiency / 100)) * shinyMultiplier);
+            const attackMultiplier = partyPokemon.breedingAttackMultiplier();
+            partyPokemon.attackBonusPercent += Math.max(1, Math.round((GameConstants.BREEDING_ATTACK_BONUS + partyPokemon.vitaminsUsed[GameConstants.VitaminType.Calcium]()) * (efficiency / 100)) * shinyMultiplier) * attackMultiplier;
+            partyPokemon.attackBonusAmount += Math.max(0, Math.round(partyPokemon.vitaminsUsed[GameConstants.VitaminType.Protein]() * (efficiency / 100)) * shinyMultiplier) * attackMultiplier;
 
             // If breeding (not store egg), reset level, reset evolution check
             if (partyPokemon.breeding) {
