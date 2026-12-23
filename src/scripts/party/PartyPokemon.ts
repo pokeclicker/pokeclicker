@@ -79,8 +79,8 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         this._breeding = ko.observable(false).extend({ boolean: null });
         this._shiny = ko.observable(shiny).extend({ boolean: null });
         this._level = ko.observable(1).extend({ numeric: 0 });
-        this._attackBonusPercent = ko.observable(0).extend({ numeric: 0 });
-        this._attackBonusAmount = ko.observable(0).extend({ numeric: 0 });
+        this._attackBonusPercent = ko.observable(0).extend({ numeric: 1 });
+        this._attackBonusAmount = ko.observable(0).extend({ numeric: 1 });
         this._category = ko.observableArray([0]);
         this._pokerus = ko.observable(GameConstants.Pokerus.Uninfected).extend({ numeric: 0 });
         this._effortPoints = ko.observable(0).extend({ numeric: 0 });
@@ -146,9 +146,7 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
 
     public clickAttackBonus = ko.pureComputed((): number => {
         // Caught + Shiny + Resistant + Purified
-        const bonus = 1 + +this.shiny + +(this.pokerus >= GameConstants.Pokerus.Resistant) + +(this.shadow == GameConstants.ShadowStatus.Purified);
-        const heldItemMultiplier = this.heldItem() instanceof HybridAttackBonusHeldItem ? (this.heldItem() as HybridAttackBonusHeldItem).clickAttackBonus : 1;
-        return bonus * heldItemMultiplier;
+        return 1 + +this.shiny + +(this.pokerus >= GameConstants.Pokerus.Resistant) + +(this.shadow == GameConstants.ShadowStatus.Purified);
     });
 
     public canCatchPokerus(): boolean {
@@ -422,13 +420,20 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         const div = 300;
         const extraCycles = (this.vitaminsUsed[GameConstants.VitaminType.Calcium]() + this.vitaminsUsed[GameConstants.VitaminType.Protein]()) / 2;
         const steps = App.game.breeding.getSteps(this.eggCycles + extraCycles);
-        return steps <= div ? steps : Math.round(((steps / div) ** (1 - this.vitaminsUsed[GameConstants.VitaminType.Carbos]() / 70)) * div);
+        const adjustedSteps = steps <= div ? steps : ((steps / div) ** (1 - this.vitaminsUsed[GameConstants.VitaminType.Carbos]() / 70)) * div;
+        const heldItem = this.heldItem();
+        return Math.round(adjustedSteps * (heldItem instanceof HybridAttackBonusHeldItem ? heldItem.eggStepsMultiplier : 1));
+    });
+
+    breedingAttackMultiplier = ko.pureComputed((): number => {
+        const heldItem = this.heldItem();
+        return heldItem instanceof HybridAttackBonusHeldItem ? heldItem.breedingAttackMultiplier : 1;
     });
 
     getBreedingAttackBonus = ko.pureComputed((): number => {
         const attackBonusPercent = (GameConstants.BREEDING_ATTACK_BONUS + this.vitaminsUsed[GameConstants.VitaminType.Calcium]()) / 100;
         const proteinBoost = this.vitaminsUsed[GameConstants.VitaminType.Protein]();
-        let attackBonus = (this.baseAttack * attackBonusPercent) + proteinBoost;
+        let attackBonus = ((this.baseAttack * attackBonusPercent) + proteinBoost) * this.breedingAttackMultiplier();
         if (Settings.getSetting('breedingEfficiencyAllModifiers').observableValue()) {
             attackBonus *= this.calculateEVAttackBonus() * this.heldItemAttackBonus() * this.shadowAttackBonus();
         }
@@ -544,6 +549,14 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
     });
 
     public giveHeldItem = (heldItem: HeldItem): void => {
+        if (this.breeding) {
+            Notifier.notify({
+                message: 'Held items cannot be modified for Pokémon in the hatchery or queue.',
+                type: NotificationConstants.NotificationOption.warning,
+            });
+            return;
+        }
+
         if (!this.heldItem() || heldItem.name != this.heldItem().name) {
             if (heldItem && !heldItem.canUse(this)) {
                 Notifier.notify({
@@ -568,7 +581,7 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
                 confirm: 'Remove',
                 type: NotificationConstants.NotificationOption.warning,
             }).then((confirmed) => {
-                if (confirmed) {
+                if (confirmed && !this.breeding) {
                     this.addOrRemoveHeldItem(heldItem);
                 }
             });
