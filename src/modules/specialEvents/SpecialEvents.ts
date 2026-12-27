@@ -109,6 +109,15 @@ export default class SpecialEvents implements Feature {
             new Date(new Date().getFullYear(), 3, 2, 1), () => {
             },
         );
+        // Apokelypse
+        // Update w details after full completion of all variants
+        this.newEvent('Apokelypse', 'Pokémon from a post-apocalyptic future appear throughout Kanto.', 
+            // Start
+            new Date(new Date().getFullYear(), 3, 2, 1, () => {
+            },
+            new Date(new Date().getFullYear(), 3, 8, 23, () => {
+            },
+        );
         // Easter
         // QuestLineHelper.ts: Introduction questline; 'Egg Hunt'
         // Dungeons.ts: Togepi (Flowering Crown), Torchic (Egg) and Pikachu (Easter) jumping from dungeon to dungeon
