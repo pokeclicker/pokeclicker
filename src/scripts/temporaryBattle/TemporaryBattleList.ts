@@ -444,7 +444,7 @@ TemporaryBattleList['Mosslax'] = new TemporaryBattle(
     returnTown: 'Vermillion City',
     isTrainerBattle: false,
     hideTrainer: true,
-});
+);
 
 //Johto Temporary Battles
 TemporaryBattleList['Silver 1'] = new TemporaryBattle(
