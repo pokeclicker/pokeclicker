@@ -63,7 +63,7 @@ class Egg implements Saveable {
 
         if (App.game?.party) {
             if (this.partyPokemon()) {
-                // Reduce total steps based on amount of Carbos used and scroll held item
+                // Adjust egg steps for vitamins and held items
                 this.stepsRequired = this.partyPokemon().getEggSteps();
             } else {
                 // The Pokémon is not in our party - this might be a shop egg.

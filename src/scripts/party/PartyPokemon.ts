@@ -422,12 +422,12 @@ class PartyPokemon implements Saveable, TmpPartyPokemonType {
         const steps = App.game.breeding.getSteps(this.eggCycles + extraCycles);
         const adjustedSteps = steps <= div ? steps : ((steps / div) ** (1 - this.vitaminsUsed[GameConstants.VitaminType.Carbos]() / 70)) * div;
         const heldItem = this.heldItem();
-        return Math.round(adjustedSteps * (heldItem instanceof HybridAttackBonusHeldItem ? heldItem.eggStepsMultiplier : 1));
+        return Math.round(adjustedSteps * (heldItem instanceof BreedingHeldItem ? heldItem.eggStepsMultiplier : 1));
     });
 
     breedingAttackMultiplier = ko.pureComputed((): number => {
         const heldItem = this.heldItem();
-        return heldItem instanceof HybridAttackBonusHeldItem ? heldItem.breedingAttackMultiplier : 1;
+        return heldItem instanceof BreedingHeldItem ? heldItem.breedingAttackMultiplier : 1;
     });
 
     getBreedingAttackBonus = ko.pureComputed((): number => {
