@@ -428,6 +428,24 @@ TemporaryBattleList['Gyarados Crew'] = new TemporaryBattle(
         imageName: '../pokemon/130.02',
     }
 );
+TemporaryBattleList['Mosslax'] = new TemporaryBattle(
+    'Mosslax', 
+    [new GymPokemon('Mosslax', 379980, 60)], 
+    'Mosslax begrudgingly joins your team.', 
+    [
+        new EventRequirement("Apokelypse"), 
+        new ObtainedPokemonRequirement('Snorlax'),
+    ],
+    {
+    displayName: 'Moss-Covered Snorlax?',
+	firstTimeRewardFunction: () => {
+        App.game.party.gainPokemonByName('Mosslax', PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_REWARD));
+    },
+    returnTown: 'Vermillion City',
+    isTrainerBattle: false,
+    hideTrainer: true,
+});
+
 //Johto Temporary Battles
 TemporaryBattleList['Silver 1'] = new TemporaryBattle(
     'Silver 1',
