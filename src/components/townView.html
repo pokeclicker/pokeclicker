@@ -81,6 +81,12 @@
                         tooltip: { html: true, title: `Hire a Dungeon Guide!`, trigger: 'hover', placement:'right' },
                         visible: App.game.statistics.dungeonsCleared[GameConstants.getDungeonIndex(player.town.dungeon.name)]() >= 10">↻</button>
                 </div>
+                <!-- ko if: player.town.name === 'Space-Time Distortion' -->
+                <div class="bg-dark text-light text-center">
+                    <span data-bind="text: GameConstants.formatTime(Math.ceil(App.game.spaceTimeDistortion.timeRemaining() / GameConstants.SECOND))"></span> remaining
+                </div>
+                <button class="btn btn-danger p-0" data-bind="click: () => App.game.spaceTimeDistortion.dismiss()">Dismiss Distortion</button>
+                <!-- /ko -->
                 <button type="button" class="btn btn-info p-0" data-bind="
                     visible: player.town instanceof DungeonTown && !QuestLineHelper.isQuestLineCompleted('Tutorial Quests'),
                     tooltip: { title: 'Capture Pokémon to gain Dungeon Tokens in order to battle dungeons.', trigger: 'hover', placement:'right' }">?</button>

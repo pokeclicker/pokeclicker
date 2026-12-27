@@ -3012,6 +3012,13 @@ class Update implements Saveable {
                 }
             });
         },
+
+        '0.10.27': ({ saveData }) => {
+            // Space-Time Distortion dungeon
+            if (!saveData.spaceTimeDistortion) {
+                saveData.statistics.dungeonsCleared = Update.moveIndex(saveData.statistics.dungeonsCleared, 215);
+            }
+        },
     };
 
     constructor() {

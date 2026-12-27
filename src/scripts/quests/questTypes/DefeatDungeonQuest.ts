@@ -20,10 +20,10 @@ class DefeatDungeonQuest extends Quest implements QuestInterface {
         // Allow up to highest region
         const amount = SeededRand.intBetween(5, 20);
         const region = SeededRand.intBetween(0, player.highestRegion());
-        // Only use unlocked dungeons
-        const possibleDungeons = GameConstants.RegionDungeons[region].filter(dungeon => TownList[dungeon].isUnlocked());
-        // If no dungeons unlocked in this region, just use the first dungeon of the region
-        const dungeon = possibleDungeons.length ? SeededRand.fromArray(possibleDungeons) : GameConstants.RegionDungeons[region][0];
+        const eligibleDungeons = GameConstants.RegionDungeons[region].filter(dungeon => dungeonList[dungeon].optionalParameters.quest !== false);
+        const unlockedDungeons = eligibleDungeons.filter(dungeon => TownList[dungeon].isUnlocked());
+        // Fall back to the first eligible dungeon if none are unlocked.
+        const dungeon = unlockedDungeons.length ? SeededRand.fromArray(unlockedDungeons) : eligibleDungeons[0];
         const reward = this.calcReward(amount, dungeon);
         return [amount, reward, dungeon];
     }

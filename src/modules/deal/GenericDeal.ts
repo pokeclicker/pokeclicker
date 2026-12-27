@@ -4,7 +4,7 @@ import BerryType from '../enums/BerryType';
 import Item from '../items/Item';
 import { ItemList } from '../items/ItemList';
 import GameHelper from '../GameHelper';
-import { Currency, Region, MAX_AVAILABLE_REGION } from '../GameConstants';
+import { AchievementOption, Currency, Region, MAX_AVAILABLE_REGION } from '../GameConstants';
 import Requirement from '../requirements/Requirement';
 import ObtainedPokemonRequirement from '../requirements/ObtainedPokemonRequirement';
 import MaxRegionRequirement from '../requirements/MaxRegionRequirement';
@@ -12,6 +12,8 @@ import SeededRand from '../utilities/SeededRand';
 import DealHelper from './DealHelper';
 import { PokemonRestrictedAttackBonusHeldItem, TypeRestrictedAttackBonusHeldItem } from '../items/HeldItem';
 import CustomRequirement from '../requirements/CustomRequirement';
+import MultiRequirement from '../requirements/MultiRequirement';
+import QuestLineStepCompletedRequirement from '../requirements/QuestLineStepCompletedRequirement';
 
 export type GenericTraderShopIdentifier =
     'PirateFence' |
@@ -23,7 +25,9 @@ export type GenericTraderShopIdentifier =
     'FossilNacreneMuseum' |
     'FossilAmbretteFossilLab' |
     'FossilMasterGalarRoute6' |
-    'ScentTrader';
+    'ScentTrader' |
+    'MediGracidea' |
+    'UnlockArceusPower';
 
 /* eslint-disable @typescript-eslint/no-shadow */
 export enum DealCostOrProfitType {
@@ -454,6 +458,108 @@ export default class GenericDeal {
                 costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Excite_Scent, amount: 12 }],
                 profits: [{ type: DealCostOrProfitType.Item, item: ItemList.Vivid_Scent, amount: 1 }],
                 tradeButtonOverride: 'Refine',
+            }),
+        ]);
+
+
+        const mediGracideaRequirement = new MultiRequirement([
+            new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 7),
+            new QuestLineStepCompletedRequirement('Arceus: The Deified Pokémon', 8, AchievementOption.less),
+        ]);
+        GenericDeal.list.MediGracidea = ko.observableArray([
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Amount, currency: new Amount(200000, Currency.farmPoint), amount: 1 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList.Gracidea, amount: 1 }],
+                tradeRequirement: mediGracideaRequirement,
+                visibleRequirement: mediGracideaRequirement,
+            }),
+        ]);
+
+        GenericDeal.list.UnlockArceusPower = ko.observableArray([
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Mind_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Psychic)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Insect_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Bug)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Earth_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Ground)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Meadow_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Grass)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Splash_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Water)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Flame_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Fire)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Toxic_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Poison)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Zap_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Electric)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Sky_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Flying)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Icicle_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Ice)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Stone_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Rock)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Draco_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Dragon)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Iron_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Steel)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Dread_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Dark)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Fist_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Fighting)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Pixie_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Fairy)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
+            }),
+            new GenericDeal({
+                costs: [{ type: DealCostOrProfitType.Item, item: ItemList.Spooky_plate, amount: 1000 }],
+                profits: [{ type: DealCostOrProfitType.Item, item: ItemList['Arceus (Ghost)'], amount: 1, hidePlayerInventory: true }],
+                tradeButtonOverride: 'Unlock',
             }),
         ]);
     }

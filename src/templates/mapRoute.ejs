@@ -67,3 +67,10 @@ Parameters:
     <% } %>
 
 </g>
+<% if (locals.region === 8 && !locals.noText) { %>
+    <defs>
+        <g id="distortion-route-<%= locals.route %>" transform="translate(<%= Math.min(1544, (locals.x + locals.width) * 16) %> <%= Math.max(56, locals.y * 16 - 32) %>)">
+            <image x="-32" y="-32" width="64" height="64" href="assets/images/map/SpaceTimeDistortion.png"/>
+        </g>
+    </defs>
+<% } %>

@@ -183,6 +183,9 @@ class MapHelper {
     }
 
     public static isRouteCurrentLocation(route: number, region: GameConstants.Region): boolean {
+       if (region === GameConstants.Region.hisui && MapHelper.isTownCurrentLocation('Space-Time Distortion')) {
+            return App.game.spaceTimeDistortion.active()?.route === route;
+        }
         return player.route == route && player.region == region;
     }
 

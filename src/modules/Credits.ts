@@ -824,6 +824,7 @@ export const SpriteCredits: Credit[] = [
             'Cook (Gen 8)',
             'Cyllene',
             'Dendra',
+            'Diamond Clan Member',
             'Fairy Tale Girl',
             'Gaeric',
             'Geeta',
@@ -850,6 +851,7 @@ export const SpriteCredits: Credit[] = [
             'Nemona',
             'Owner',
             'Palina',
+            'Pearl Clan Member',
             'Plumeria (league)',
             'Poppy',
             'Prof. Birch',
@@ -874,6 +876,7 @@ export const SpriteCredits: Credit[] = [
             'Tulip',
             'Turo',
             'Tyme',
+            'Vessa',
             'Worker (female)',
         ],
         // Notes: Permission given on image page if credited.
