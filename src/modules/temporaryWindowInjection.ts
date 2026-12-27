@@ -200,7 +200,7 @@ import PokemonItem from './items/PokemonItem';
 import EggItem from './items/EggItem';
 import MegaStoneItem from './items/MegaStoneItem';
 import PokeballItem from './items/PokeballItem';
-import { HeldItem, AttackBonusHeldItem, PokemonRestrictedAttackBonusHeldItem, TypeRestrictedAttackBonusHeldItem, TypeRestrictedExceptionAttackBonusHeldItem, HybridAttackBonusHeldItem, EVsGainedBonusHeldItem, ExpGainedBonusHeldItem  } from './items/HeldItem';
+import { HeldItem, AttackBonusHeldItem, PokemonRestrictedAttackBonusHeldItem, TypeRestrictedAttackBonusHeldItem, TypeRestrictedExceptionAttackBonusHeldItem, BreedingHeldItem, EVsGainedBonusHeldItem, ExpGainedBonusHeldItem  } from './items/HeldItem';
 import MulchItem from './items/MulchItem';
 import { ShovelItem, MulchShovelItem } from './items/ShovelItem';
 import Vitamin from './items/Vitamin';
@@ -463,7 +463,7 @@ Object.assign(<any>window, {
     PokemonRestrictedAttackBonusHeldItem,
     TypeRestrictedAttackBonusHeldItem,
     TypeRestrictedExceptionAttackBonusHeldItem,
-    HybridAttackBonusHeldItem,
+    BreedingHeldItem,
     EVsGainedBonusHeldItem,
     ExpGainedBonusHeldItem,
     MulchItem,

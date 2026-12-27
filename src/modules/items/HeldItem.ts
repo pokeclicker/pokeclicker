@@ -57,12 +57,12 @@ export class AttackBonusHeldItem extends HeldItem {
         pokemonDescription = 'the Pokémon',
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         canUse = (pokemon: TmpPartyPokemonType) => true,
-        protected applyCondition?: () => boolean,
+        private applyCondition?: () => boolean,
         additionDescription = '') {
-        super(name, basePrice, currency, shopOptions, displayName, `A held item that ${_attackBonus > 1 ? 'raises' : 'lowers'} the attack of ${pokemonDescription} by ${(Math.abs(_attackBonus - 1)).toLocaleString('en-US', { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 0 })}${additionDescription}.`, regionUnlocked, canUse);
+        super(name, basePrice, currency, shopOptions, displayName, `A held item that raises the attack of ${pokemonDescription} by ${(_attackBonus - 1).toLocaleString('en-US', { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 0 })}${additionDescription}.`, regionUnlocked, canUse);
     }
 
-    protected applyBonus(): boolean {
+    private applyBonus(): boolean {
         return (!this.applyCondition || this.applyCondition());
     }
 
@@ -132,40 +132,22 @@ export class TypeRestrictedExceptionAttackBonusHeldItem extends TypeRestrictedAt
     }
 }
 
-export class HybridAttackBonusHeldItem extends AttackBonusHeldItem {
+export class BreedingHeldItem extends HeldItem {
     constructor(
         name: string,
         basePrice: number,
         currency: Currency,
         shopOptions : ShopOptions,
         displayName: string,
-        attackBonus: number,
-        private _clickAttackBonus: number,
+        public eggStepsMultiplier: number,
+        public breedingAttackMultiplier: number,
         regionUnlocked: Region,
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        canUse = (pokemon: TmpPartyPokemonType) => true,
-        applyCondition = () => true,
     ) {
-        super(name, basePrice, currency, shopOptions, displayName, attackBonus, regionUnlocked, undefined, canUse, applyCondition,
-            ` and ${_clickAttackBonus > 1 ? 'raises' : 'lowers'} its click attack contribution by ${(Math.abs(_clickAttackBonus - 1) * 100).toFixed(0)}%`);
-    }
-
-    get clickAttackBonus(): number {
-        return this.applyBonus() ? this._clickAttackBonus : 1;
-    }
-
-    public override isSameOrBetter(comparedItem: HeldItem): boolean {
-        if (comparedItem instanceof HybridAttackBonusHeldItem) {
-            return this.attackBonus >= comparedItem.attackBonus && this.clickAttackBonus >= comparedItem.clickAttackBonus;
-        }
-        return false;
-    }
-
-    public override isInferior(comparedItem: HeldItem): boolean {
-        if (comparedItem instanceof HybridAttackBonusHeldItem) {
-            return this.attackBonus < comparedItem.attackBonus && this.clickAttackBonus < comparedItem.clickAttackBonus;
-        }
-        return false;
+        const steps = Math.abs(eggStepsMultiplier - 1).toLocaleString('en-US', { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        const attack = Math.abs(breedingAttackMultiplier - 1).toLocaleString('en-US', { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        super(name, basePrice, currency, shopOptions, displayName,
+            `A held item that ${eggStepsMultiplier > 1 ? 'increases' : 'reduces'} egg steps by ${steps} and ${breedingAttackMultiplier > 1 ? 'increases' : 'reduces'} attack gained from hatching by ${attack}.`,
+            regionUnlocked, () => true);
     }
 }
 
@@ -304,8 +286,8 @@ ItemList.Soft_Sand = new TypeRestrictedAttackBonusHeldItem('Soft_Sand', 10000, C
 ItemList.Spell_Tag = new TypeRestrictedAttackBonusHeldItem('Spell_Tag', 10000, Currency.money, undefined, 'Spell Tag', 1.2, PokemonType.Ghost, Region.johto);
 ItemList.Twisted_Spoon = new TypeRestrictedAttackBonusHeldItem('Twisted_Spoon', 10000, Currency.money, undefined, 'Twisted Spoon', 1.2, PokemonType.Psychic, Region.johto);
 
-ItemList.Agile_Scroll = new HybridAttackBonusHeldItem('Agile_Scroll', 10000, Currency.money, undefined, 'Agile Scroll', 0.5, 2.0, Region.hisui);
-ItemList.Strong_Scroll = new HybridAttackBonusHeldItem('Strong_Scroll', 10000, Currency.money, undefined, 'Strong Scroll', 2.0, 0.5, Region.hisui);
+ItemList.Agile_Scroll = new BreedingHeldItem('Agile_Scroll', 10000, Currency.money, undefined, 'Agile Scroll', 0.75, 0.9, Region.hisui);
+ItemList.Strong_Scroll = new BreedingHeldItem('Strong_Scroll', 10000, Currency.money, undefined, 'Strong Scroll', 1.4, 1.65, Region.hisui);
 
 ItemList.Power_Herb = new AttackBonusHeldItem('Power_Herb', 2500, Currency.battlePoint, undefined, 'Power Herb', 1.4, Region.hoenn, undefined, () => true,
     () => App.game.gameState == GameState.battleFrontier, ' in the Battle Frontier');

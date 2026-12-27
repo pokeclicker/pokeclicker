@@ -115,7 +115,8 @@
                       </tr>
                   </thead>
                   <tbody data-bind="foreach: lazyLoad('lazyHeldItemList', $element, PartyController.getHeldItemSortedList, { reset: () => (DisplayObservables.modalState.heldItemModal === 'hidden') }), childrenComplete: () => { lazyLoadCallback('lazyHeldItemList'); }">
-                      <tr class="clickable" data-bind="click: () => $data.giveHeldItem(HeldItem.heldItemSelected())">
+                      <tr data-bind="css: { 'text-muted': $data.breeding, clickable: !$data.breeding },
+                          click: () => !$data.breeding && $data.giveHeldItem(HeldItem.heldItemSelected())">
                         <td class="text-left">
                           <knockout data-bind="text: $data.displayName"></knockout>
                           <knockout data-bind="visible: $data.shiny">✨</knockout>
