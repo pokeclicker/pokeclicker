@@ -286,8 +286,8 @@ ItemList.Soft_Sand = new TypeRestrictedAttackBonusHeldItem('Soft_Sand', 10000, C
 ItemList.Spell_Tag = new TypeRestrictedAttackBonusHeldItem('Spell_Tag', 10000, Currency.money, undefined, 'Spell Tag', 1.2, PokemonType.Ghost, Region.johto);
 ItemList.Twisted_Spoon = new TypeRestrictedAttackBonusHeldItem('Twisted_Spoon', 10000, Currency.money, undefined, 'Twisted Spoon', 1.2, PokemonType.Psychic, Region.johto);
 
-ItemList.Agile_Scroll = new BreedingHeldItem('Agile_Scroll', 10000, Currency.money, undefined, 'Agile Scroll', 0.7, 0.6, Region.hisui);
-ItemList.Strong_Scroll = new BreedingHeldItem('Strong_Scroll', 10000, Currency.money, undefined, 'Strong Scroll', 2.0, 2.2, Region.hisui);
+ItemList.Agile_Scroll = new BreedingHeldItem('Agile_Scroll', 10000, Currency.money, undefined, 'Agile Scroll', 0.75, 0.9, Region.hisui);
+ItemList.Strong_Scroll = new BreedingHeldItem('Strong_Scroll', 10000, Currency.money, undefined, 'Strong Scroll', 1.4, 1.65, Region.hisui);
 
 ItemList.Power_Herb = new AttackBonusHeldItem('Power_Herb', 2500, Currency.battlePoint, undefined, 'Power Herb', 1.4, Region.hoenn, undefined, () => true,
     () => App.game.gameState == GameState.battleFrontier, ' in the Battle Frontier');
