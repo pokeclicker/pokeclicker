@@ -99,6 +99,7 @@ const DungeonGainGymBadge = (gym: Gym) => {
     dungeonRegionalDifficulty?: GameConstants.Region,
     requirement?: MultiRequirement | OneFromManyRequirement | Requirement,
     achievement?: boolean,
+    quest?: boolean,
 }
 class Dungeon {
     private mimicList: PokemonNameType[] = [];
@@ -14568,7 +14569,7 @@ dungeonList['Space-Time Distortion'] = new Dungeon('Space-Time Distortion',
         ],
     },
     64144776, [],
-    3824000, 54, undefined, { achievement: false });
+    3824000, 54, undefined, { achievement: false, quest: false });
 
 // Paldea Dungeons
 dungeonList['Inlet Grotto'] = new Dungeon('Inlet Grotto',
