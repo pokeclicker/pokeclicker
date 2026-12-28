@@ -433,7 +433,7 @@ TemporaryBattleList['Mosslax'] = new TemporaryBattle(
     [new GymPokemon('Mosslax', 379980, 60)], 
     'Mosslax begrudgingly joins your team.', 
     [
-        new EventRequirement('Apokelypse'), 
+        new SpecialEventRequirement('Apokelypse'), 
         new ObtainedPokemonRequirement('Snorlax'),
     ],
     {
