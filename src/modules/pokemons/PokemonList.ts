@@ -1890,6 +1890,26 @@ export const pokemonList = createPokemonArray(
         },
     },
     {
+        'id': 25.24,
+        'name': 'Peakychu',
+        'catchRate': 190,
+        'type': [PokemonType.Electric, PokemonType.Ghost],
+        'levelType': LevelType.mediumfast,
+        'exp': 112,
+        'eggCycles': 10,
+        'base': {
+            'hitpoints': 35,
+            'attack': 55,
+            'specialAttack': 50,
+            'defense': 40,
+            'specialDefense': 50,
+            'speed': 90,
+        },
+        'gender': {
+            'femaleRatio': 1,
+        },
+    },
+    {
         'id': 26,
         'name': 'Raichu',
         'catchRate': 75,
@@ -9449,6 +9469,26 @@ export const pokemonList = createPokemonArray(
         },
     },
     {
+        'id': 235.01,
+        'name': 'Smearguru',
+        'catchRate': 45,
+        'type': [PokemonType.Normal],
+        'levelType': LevelType.fast,
+        'exp': 88,
+        'eggCycles': 20,
+        'base': {
+            'hitpoints': 55,
+            'attack': 20,
+            'specialAttack': 20,
+            'defense': 35,
+            'specialDefense': 45,
+            'speed': 75,
+        },
+        'gender': {
+            'femaleRatio': 0,
+        },
+    },
+    {
         'id': 236,
         'name': 'Tyrogue',
         'catchRate': 75,
@@ -15043,6 +15083,26 @@ export const pokemonList = createPokemonArray(
         },
     },
     {
+        'id': 465.01,
+        'name': 'Professor Tangrowth',
+        'type': [PokemonType.Grass],
+        'eggCycles': 20,
+        'levelType': LevelType.mediumfast,
+        'exp': 187,
+        'catchRate': 30,
+        'base': {
+            'hitpoints': 100,
+            'attack': 100,
+            'specialAttack': 110,
+            'defense': 125,
+            'specialDefense': 50,
+            'speed': 50,
+        },
+        'gender': {
+            'femaleRatio': 0,
+        },
+    },
+    {
         'id': 466,
         'name': 'Electivire',
         'type': [PokemonType.Electric],
@@ -15458,6 +15518,26 @@ export const pokemonList = createPokemonArray(
         'id': 479.06,
         'name': 'Rotom (Discord)',
         'type': [PokemonType.Electric, PokemonType.Ghost],
+        'eggCycles': 20,
+        'levelType': LevelType.mediumfast,
+        'exp': 182,
+        'catchRate': 45,
+        'base': {
+            'hitpoints': 50,
+            'attack': 65,
+            'specialAttack': 105,
+            'defense': 107,
+            'specialDefense': 107,
+            'speed': 86,
+        },
+        'gender': {
+            'type': Genders.Genderless,
+        },
+    },
+    {
+        'id': 479.07,
+        'name': 'Rotom (Stereo)',
+        'type': [PokemonType.Electric, PokemonType.Normal], // Sound typically becomes Normal, i.e. Whismur line, Meloetta
         'eggCycles': 20,
         'levelType': LevelType.mediumfast,
         'exp': 182,
@@ -25356,6 +25436,26 @@ export const pokemonList = createPokemonArray(
         'catchRate': 90,
     },
     {
+        'id': 820.01,
+        'name': 'Chef Dente',
+        'type': [PokemonType.Normal, PokemonType.Fairy],
+        'base': {
+            'hitpoints': 120,
+            'attack': 95,
+            'specialAttack': 55,
+            'defense': 95,
+            'specialDefense': 75,
+            'speed': 20,
+        },
+        'eggCycles': 20,
+        'levelType': LevelType.mediumfast,
+        'exp': 161,
+        'catchRate': 90,
+        'gender': {
+            'femaleRatio': 1,
+        },
+    },
+    {
         'id': 821,
         'name': 'Rookidee',
         'type': [PokemonType.Flying],
@@ -27975,6 +28075,26 @@ export const pokemonList = createPokemonArray(
     {
         'id': 869.70,
         'name': 'Gigantamax Alcremie',
+        'type': [PokemonType.Fairy],
+        'base': {
+            'hitpoints': 130,
+            'attack': 60,
+            'specialAttack': 110,
+            'defense': 75,
+            'specialDefense': 121,
+            'speed': 64,
+        },
+        'eggCycles': 20,
+        'levelType': LevelType.mediumfast,
+        'exp': 173,
+        'catchRate': 100,
+        'gender': {
+            'femaleRatio': 1,
+        },
+    },
+    {
+        'id': 869.71
+        'name': 'Galcremie',
         'type': [PokemonType.Fairy],
         'base': {
             'hitpoints': 130,
