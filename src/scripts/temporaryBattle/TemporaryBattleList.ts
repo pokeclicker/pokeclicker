@@ -430,22 +430,65 @@ TemporaryBattleList['Gyarados Crew'] = new TemporaryBattle(
 );
 TemporaryBattleList['Mosslax'] = new TemporaryBattle(
     'Mosslax', 
-    [new GymPokemon('Mosslax', 379980, 60)], 
-    'Mosslax begrudgingly joins your team.', 
+    [new GymPokemon('Mosslax', 479980, 60)], 
+    '<i>Mosslax begrudgingly joined your team.</i>', 
     [
         new SpecialEventRequirement('Apokelypse'), 
         new ObtainedPokemonRequirement('Snorlax'),
+        new WeatherRequirement('Thunderstorm'),
     ],
     {
     displayName: 'Moss-Covered Snorlax?',
 	firstTimeRewardFunction: () => {
         App.game.party.gainPokemonByName('Mosslax', PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_REWARD));
     },
-    returnTown: 'Vermillion City',
+        returnTown: 'Vermillion City',
+        imageName: '../pokemon/143.04',
+    }
     isTrainerBattle: false,
     hideTrainer: true,
 );
-
+TemporaryBattleList['Peakychu'] = new TemporaryBattle(
+    'Peakychu',
+    [new GymPokemon('Peakychu', 325250, 60)],
+    '<i>Seeing the other Pikachu in your party, Peakychu\'s eyes lit up. Maybe they might recover someday...</i>', 
+    [
+        new SpecialEventRequirement('Apokelypse'),
+        new ObtainedPokemonRequirement('Pikachu'),
+    ],
+    {
+        displayName: 'Pale-looking Pikachu?',
+        firstTimeRewardFunction: () => {
+        App.game.party.gainPokemonByName('Peakychu', PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_REWARD));
+        },
+        returnTown: 'Vermillion City',
+        imageName: '../pokemon/25.24',
+    },
+    returnTown: 'Vermillion City',
+    isTrainerBattle: false, 
+    hideTrainer: true, 
+);
+TemporaryBattleList['Smearguru'] = new TemporaryBattle(
+    'Smearguru',
+    [new GymPokemon('Smearguru', 306147500, 60)], // Balanced around mid-game Alolan boss health, but meant to be easily defeatable
+    undefined,
+    [
+        new SpecialEventRequirement('Apokelypse'),
+        new ObtainedPokemonRequirement('Smeargle'),
+        new DayCyclePartRequirement('Night'),
+    ],
+    {
+        displayName: 'Enthusiastic Smeargle?',
+        firstTimeRewardFunction: () => {
+        App.game.party.gainPokemonByName('Smearguru', PokemonFactory.generateShiny(GameConstants.SHINY_CHANCE_REWARD));
+        },
+        returnTown: 'Vermillion City',
+        imageName: '../pokemon/235.01',
+    },
+    returnTown: 'Vermillion City',
+    isTrainerBattle: false, 
+    hideTrainer: true, 
+);
 //Johto Temporary Battles
 TemporaryBattleList['Silver 1'] = new TemporaryBattle(
     'Silver 1',
