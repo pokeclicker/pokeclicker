@@ -673,7 +673,9 @@ class AchievementHandler {
         addEventPokemonAchievements('Party', '\'Flying Pikachu\'', (p: PokemonListData) => p.name == 'Flying Pikachu' || p.name == 'Red Spearow');
         addEventPokemonAchievements('Pirate', '\'A Pirate\'s Life\'', (p: PokemonListData) => p.name.includes('Pirate') || p.name.includes('Captain'));
         AchievementHandler.addAchievement('The Pirate King', 'Collect one Pirate Receipt', new ItemOwnedRequirement('Pirate_receipt', 1), 2, GameConstants.ExtraAchievementCategories.events);
-
+        addEventPokemonAchievements('Pokopia', 'Apokelypse', (p: PokemonListData) => ['Professor Tangrowth', 'Peakychu', 'Mosslax', 'Smearguru', 'Chef Dente', 'Rotom (Stereo)', 'Galcremie'].includes(p.name));
+        AchievementHandler.addAchievement('Avant-garde', 'Bring an artist the tools he needs', new PokemonCaughtRequirement('Smearguru'), GameConstants.ExtraAchievementCategories.events);
+        
         // Secret achievements
         AchievementHandler.addSecretAchievement(
             'The Kids Yearn for the Mines',
