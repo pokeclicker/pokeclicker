@@ -178,6 +178,8 @@ RoamingPokemonList.add(Region.galar, 2, new RoamingPokemon('Vivillon (Fancy)', n
 RoamingPokemonList.add(Region.galar, 3, new RoamingPokemon('Vivillon (Fancy)', new SpecialEventRequirement('Lunar New Year')));
 RoamingPokemonList.add(Region.kalos, 0, new RoamingPokemon('Vivillon (Meadow)', new SpecialEventRequirement('Lunar New Year')));
 RoamingPokemonList.add(Region.alola, 0, new RoamingPokemon('Vivillon (Meadow)', new SpecialEventRequirement('Lunar New Year')));
+// Apokelypse (March 2 - March 8)
+RoamingPokemonList.add(Region.kanto, 0, new RoamingPokemon('Professor Tangrowth', new SpecialEventRequirement('Apokelypse')));
 // Hoopa Day (Apr 1 - Apr 2)
 // Easter (Apr 8 - Apr 29)
 // Golden Week (Apr 29 - May 6)
