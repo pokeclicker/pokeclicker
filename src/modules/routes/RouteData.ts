@@ -4054,7 +4054,7 @@ Routes.add(new RegionRoute(
         land: ['Pikachu', 'Paras', 'Parasect', 'Hisuian Growlithe', 'Murkrow', 'Stantler'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)', 'Geodude', 'Graveler'],
     }),
-    [new RouteKillRequirement(10, Region.hisui, 24)],
+    [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 56)],
 ));
 Routes.add(new RegionRoute(
     'Spring Path', Region.hisui, 32,
@@ -4062,7 +4062,7 @@ Routes.add(new RegionRoute(
         land: ['Golduck', 'Piplup', 'Prinplup', 'Bibarel', 'Toxicroak', 'Mothim', 'Murkrow', 'Staraptor'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)', 'Graveler'],
     }),
-    [new RouteKillRequirement(10, Region.hisui, 31)],
+    [new RouteKillRequirement(10, Region.hisui, 33)],
 ));
 Routes.add(new RegionRoute(
     'Islespy Shore', Region.hisui, 33,
@@ -4071,7 +4071,7 @@ Routes.add(new RegionRoute(
         water: ['Tentacool', 'Tentacruel', 'Hisuian Qwilfish', 'Drifloon', 'Drifblim', 'Basculin (White-Striped)'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)', 'Graveler'],
     }),
-    [new RouteKillRequirement(10, Region.hisui, 32)],
+    [new RouteKillRequirement(10, Region.hisui, 36)],
 ));
 Routes.add(new RegionRoute(
     'Tranquility Cove', Region.hisui, 34,
@@ -4088,14 +4088,7 @@ Routes.add(new RegionRoute(
         water: ['Tentacool', 'Tentacruel', 'Drifloon', 'Drifblim', 'Hisuian Qwilfish'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)'],
     }),
-    [new MultiRequirement([
-        new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 44),
-        new OneFromManyRequirement([
-            new RouteKillRequirement(10, Region.hisui, 29),
-            new RouteKillRequirement(10, Region.hisui, 30),
-            new RouteKillRequirement(10, Region.hisui, 34),
-        ]),
-    ])],
+    [new RouteKillRequirement(10, Region.hisui, 34)],
 ));
 Routes.add(new RegionRoute(
     'Seagrass Haven', Region.hisui, 36,
@@ -4104,12 +4097,7 @@ Routes.add(new RegionRoute(
         water: ['Finneon', 'Lumineon', 'Drifloon', 'Drifblim', 'Tentacool', 'Tentacruel', 'Hisuian Qwilfish'],
         headbutt: ['Burmy (Trash)', 'Wormadam (Trash)'],
     }),
-    [new MultiRequirement([
-        new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 44),
-
-        new RouteKillRequirement(10, Region.hisui, 33),
-
-    ])],
+    [new RouteKillRequirement(10, Region.hisui, 35)],
 ));
 Routes.add(new RegionRoute(
     'Tombolo Walk', Region.hisui, 37,

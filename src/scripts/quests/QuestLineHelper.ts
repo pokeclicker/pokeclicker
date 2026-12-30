@@ -4382,7 +4382,7 @@ class QuestLineHelper {
             BagHandler.gainItem({ type: ItemType.item, id: 'Sacred_Toxic_Plate' }, 1);
             Notifier.notify({
                 title: hisuiNobleQuestLine.name,
-                message: 'Ingo has given you the Sacred Toxic Plate!',
+                message: 'Sneasler has given you the Sacred Toxic Plate!',
                 type: NotificationConstants.NotificationOption.success,
                 timeout: 3e4,
             });
@@ -4460,7 +4460,7 @@ class QuestLineHelper {
             BagHandler.gainItem({ type: ItemType.item, id: 'Sacred_Sky_Plate' }, 1);
             Notifier.notify({
                 title: hisuiNobleQuestLine.name,
-                message: 'Ingo has given you the Sacred Sky Plate!',
+                message: 'Braviary has given you the Sacred Sky Plate!',
                 type: NotificationConstants.NotificationOption.success,
                 timeout: 3e4,
             });
@@ -4532,7 +4532,7 @@ class QuestLineHelper {
         const clearSpaceTimeRift = new DefeatTemporaryBattleQuest('Space-Time Rift', 'Using the power of the Red Chain clear out the Space-Time Rift at the top of the Temple of Sinnoh.');
         hisuiSinnohQuestLine.addQuest(clearSpaceTimeRift);
 
-        const talktoLaventon = new TalkToNPCQuest(Laventon4, 'Despite defeating the Pokémon in the Space-Time Rift the problems don\'t seem to vanish. Regroup with Professor Laventon and the others at the Highlands Camp.');
+        const talktoLaventon = new TalkToNPCQuest(Laventon4, 'Despite defeating the Pokémon in the Space-Time Rift the problems don\'t seem to vanish. Regroup with Professor Laventon and the others at Summit Camp.');
         hisuiSinnohQuestLine.addQuest(talktoLaventon);//10
 
         const clearCharm2 = new DefeatTemporaryBattleQuest('Charm 2', 'Defeat Charm in Primeval Grotto.');

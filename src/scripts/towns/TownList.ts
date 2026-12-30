@@ -10268,7 +10268,7 @@ const Kamado8 = new NPC('Commander Kamado', [
 const Cogita4 = new NPC('Cogita', [
     'Here you are again. Have you collected all the plates?',
     'If there’s yet more you want to know... Honest work earns honest pay. Here you are, <player> —a reward for the help you’ve brought Hisui.',
-    'Well, you’ve managed to collect quite a lot of plates by now... But I still don’t know what you’re to do with them, exactly. It’s just a hunch, but perhaps you should have a look around the Celestica Ruins? Volo will see you there.',
+    'Well, you’ve managed to collect quite a lot of plates by now... But I still don’t know what you’re to do with them, exactly. It’s just a hunch, but perhaps you should have a look around the Temple of Sinnoh? Volo will see you there.',
 ], {
     image: 'assets/images/npcs/Cogita.png',
     requirement: new MultiRequirement([new QuestLineStepCompletedRequirement('Volo\'s Dream', 12), new QuestLineStepCompletedRequirement('Volo\'s Dream', 14, GameConstants.AchievementOption.less)]),
@@ -10676,7 +10676,7 @@ TownList['Highlands Camp'] = new Town(
     [HighlandsCampShop],
     {
         requirements: [new QuestLineStepCompletedRequirement('The Frenzied Nobles of Hisui', 53)],
-        npcs: [Laventon4, HighlandsSurveyor],
+        npcs: [HighlandsSurveyor],
     }
 );
 TownList['Mountain Camp'] = new Town(
@@ -10695,8 +10695,8 @@ TownList['Summit Camp'] = new Town(
     GameConstants.HisuiSubRegions.Hisui,
     [],
     {
-        requirements: [new ClearDungeonRequirement(1, GameConstants.getDungeonIndex('Sacred Plaza'))],
-        npcs: [Senki],
+        requirements: [new QuestLineStepCompletedRequirement('The Origin of Sinnoh', 6)],
+        npcs: [Laventon4, Senki],
     }
 );
 TownList['Moonview Arena'] = new Town(
@@ -10825,7 +10825,7 @@ TownList['Veilstone Cape'] = new DungeonTown(
     'Veilstone Cape',
     GameConstants.Region.hisui,
     GameConstants.HisuiSubRegions.Hisui,
-    [new RouteKillRequirement(10, GameConstants.Region.hisui, 31)],
+    [new RouteKillRequirement(10, GameConstants.Region.hisui, 30)],
     undefined,
     {
         npcs: [Palina],
