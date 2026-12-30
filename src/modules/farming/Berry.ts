@@ -61,12 +61,18 @@ export default class Berry {
         public description: string[],
         public aura?: Aura,
         wander?: PokemonNameType[],
+        wanderRequirement?: Requirement,
     ) {
         this.flavors = [];
         for (let i = 0; i < 5; i++) {
             this.flavors.push({ type: i, value: flavors[i] });
         }
-        this.wander = Berry.baseWander.concat(Berry.colorWander[this.color], wander ?? []);
+        
+        let requirementCompleted = (wanderRequirement == null ? true : wanderRequirement.isCompleted());
+        if (requirementCompleted)
+            this.wander = Berry.baseWander.concat(Berry.colorWander[this.color], wander ?? []);
+        else
+            this.wander = Berry.baseWander.concat(Berry.colorWander[this.color], []);
     }
 
     public static isBaseWanderer(pokemon: PokemonNameType): boolean {
