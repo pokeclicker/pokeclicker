@@ -866,6 +866,16 @@
          , connectedToTown: "Gyarados Galleon"
         })
         %>
+            
+        <%- include('templates/mapOverlay',
+        { name: "Strange Statue?"
+        , x: 73, y: 28
+        , width: 4, height: 4
+        , databind: "click: () => TemporaryBattleList['Mosslax'].protectedOnclick()"
+        , visible:  "TemporaryBattleList['Mosslax'] && TemporaryBattleList['Mosslax'].isVisible()"
+        , image: "assets/images/map/transparent.png"
+        })
+        %>
 
         %>
     </g>

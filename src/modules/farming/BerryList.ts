@@ -38,6 +38,9 @@ export const BerryList: Berry[] = [
         8,
         BerryFirmness.Super_Hard,
         ['This Berry\'s thick skin and fruit are very tough and dry-tasting. However, every bit of it can be eaten.'],
+        undefined,
+        ['Chef Dente'],
+        new MultiRequirement([new SpecialEventRequirement('Apokelypse'), new ObtainedPokemonRequirement('Greedent')]),
     ),
 
     new Berry(
@@ -53,6 +56,9 @@ export const BerryList: Berry[] = [
         4,
         BerryFirmness.Very_Soft,
         ['Because of its hollow inside pocket, there isn\'t a lot to eat. What can be eaten is very sweet and delicious.'],
+        undefined,
+        ['Chef Dente'],
+        new MultiRequirement([new SpecialEventRequirement('Apokelypse'), new ObtainedPokemonRequirement('Greedent')]),
     ),
 
     new Berry(
@@ -98,6 +104,9 @@ export const BerryList: Berry[] = [
         2.8,
         BerryFirmness.Very_Hard,
         ['It takes longer to grow than Berries such as Cheri. The smaller Berries taste better.'],
+        undefined,
+        ['Chef Dente'],
+        new MultiRequirement([new SpecialEventRequirement('Apokelypse'), new ObtainedPokemonRequirement('Greedent')]),
     ),
 
     new Berry(

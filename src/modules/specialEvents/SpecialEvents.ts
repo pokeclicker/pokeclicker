@@ -96,6 +96,15 @@ export default class SpecialEvents implements Feature {
             new Date(new Date().getFullYear(), 1, 7, 23), () => {
             },
         );
+        // Apokelypse
+        // Update w details after full completion of all variants
+        this.newEvent('Apokelypse', 'Pokémon from a post-apocalyptic future appear throughout Kanto.', 
+            // Start
+            new Date(new Date().getFullYear(), 2, 2, 1, () => {
+            },
+            new Date(new Date().getFullYear(), 2, 8, 23, () => {
+            },
+        );
         //Hoopa Day
         /*
         TownList.ts and TemporaryBattleList.ts: Youngster Joey in Cherrygrove
