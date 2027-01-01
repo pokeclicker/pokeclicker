@@ -1,16 +1,21 @@
 <script type="text/html" id="pokemonAttackTemplate">
   <span style="display: inline;">
       Pokémon Attack:
+      <!-- ko if: Battle.enemyPokemon() -->
       <span data-bind="
          text: App.game.party.pokemonAttackObservable().toLocaleString('en-US'),
          tooltip: {
             html: true,
-            title: Battle.pokemonAttackTooltip,
+            title: Battle.enemyPokemon() && Battle.pokemonAttackTooltip,
             trigger: 'hover',
          }
          "></span>
+      <!-- /ko -->
+      <!-- ko ifnot: Battle.enemyPokemon() -->
+      <span data-bind="text: App.game.party.pokemonAttackObservable().toLocaleString('en-US')"></span>
+      <!-- /ko -->
   </span>
 </script>
 
 <!-- Example usage -->
-<!-- <knockout data-bind="template: { name: 'pokemonAttackTemplate', data: { 'pokemon': Battle.enemyPokemon() } }">Pokémon sprite</knockout> -->
+<!-- <knockout data-bind="template: { name: 'pokemonAttackTemplate' }">Pokémon sprite</knockout> -->
