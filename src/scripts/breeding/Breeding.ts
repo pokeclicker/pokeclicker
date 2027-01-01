@@ -512,6 +512,9 @@ class Breeding implements Feature {
             return;
         }
         this.eggSlots += 1;
+        if (this._queueList().length && this.hasFreeEggSlot()) {
+            this.nextEggFromQueue();
+        }
     }
 
     public gainQueueSlot(amt = 1): void {
