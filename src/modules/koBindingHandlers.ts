@@ -213,9 +213,9 @@ const tooltipHandler = {
         tooltipData.config.title = (options as any).title;
 
         // If the tooltip is visible, update its text
-        const tooltipInner = tooltipData.tip && tooltipData.tip.querySelector('.tooltip-inner');
+        const tooltipInner = tooltipData.tip?.isConnected && tooltipData.tip.querySelector('.tooltip-inner');
         if (tooltipInner) {
-            tooltipInner.innerHTML = tooltipData.config.title || '';
+            tooltipInner.innerHTML = ko.unwrap(tooltipData.config.title) || '';
         }
         if (tooltipData && tooltipData.config) {
             if (tooltipData.config.title === '') {
