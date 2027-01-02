@@ -213,7 +213,7 @@ class PickStarterContent extends TownContent {
     }
 
     public isVisible(): boolean {
-        return player.regionStarters[player.region]() == GameConstants.Starter.None;
+        return player.regionStarters[player.region]?.() == GameConstants.Starter.None;
     }
 
     public onclick() {
