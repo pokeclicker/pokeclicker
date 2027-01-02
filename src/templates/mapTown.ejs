@@ -35,11 +35,8 @@ Parameters:
     width="<%= (locals.width || 4) * 16 %>"
     data-bind="
         click:function(){MapHelper.moveToTown('<%= locals.name.replace(/'/g, '\\\'') %>')},
-        attr: { class: MapHelper.calculateTownCssClass('<%= locals.name.replace(/'/g, '\\\'') %>') },
-        event: { mouseenter: () => GameController.showMapTooltip('<%= locals.name.replace(/'/g, '\\\'') %>'), mouseleave: GameController.hideMapTooltip },
-        <% if (locals.home) { %>
-            css: { flash: MapHelper.ableToTravel() && !Settings.getSetting('disableBlinking').observableValue() }
-        <% } %>">
+        attr: { class: MapHelper.calculateTownCssClass('<%= locals.name.replace(/'/g, '\\\'') %>')<% if (locals.home) { %> + (MapHelper.ableToTravel() && !Settings.getSetting('disableBlinking').observableValue() ? ' flash' : '')<% } %> },
+        event: { mouseenter: () => GameController.showMapTooltip('<%= locals.name.replace(/'/g, '\\\'') %>'), mouseleave: GameController.hideMapTooltip },">
 </rect>
 <% if (!locals.isExtension) { %>
     <image width="48" height="48"
